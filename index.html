@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glucodensity · Shaping the Future of Digital Biomarkers</title>
+  <meta name="description" content="Glucodensity: a distributional framework for digital health measurements and precision medicine.">
+  <meta name="theme-color" content="#154677">
+  <link rel="icon" href="assets/img/favicon-mbzuai.png">
+  <link rel="preload" href="assets/fonts/aktiv-grotesk-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/aktiv-grotesk-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css?v=2">
+  <script src="assets/js/site.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="masthead">
+      <a class="masthead-logo" href="https://mbzuai.ac.ae/" aria-label="Mohamed bin Zayed University of Artificial Intelligence">
+        <img src="assets/img/logo-mbzuai-navy.svg" width="238" height="80" alt="Mohamed bin Zayed University of Artificial Intelligence">
+      </a>
+      <a class="masthead-group" href="#top">
+        <span>Glucodensity</span>
+        <span class="masthead-group-caption">A Digital Biostatistics project</span>
+      </a>
+    </div>
+    <div class="nav-bar">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+        <span>Menu</span><span aria-hidden="true">☰</span>
+      </button>
+      <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
+        <a href="#framework">The Framework</a>
+        <a href="#applications">Clinical Applications</a>
+        <a href="#publications">Publications</a>
+        <a href="#software">Software</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ============ HERO ============ -->
+    <div class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">Clinical science · Statistical innovation · Open-source software</p>
+        <h1>Shaping the Future of Digital Biomarkers</h1>
+        <p class="hero-intro">A distributional framework for digital health measurements and precision medicine.</p>
+        <p class="hero-description">Glucodensity uses probability distributions, their joint structure and their evolution over time as a common language for interpretable digital biomarkers across modalities.</p>
+        <div class="hero-actions">
+          <a class="action" href="#framework">Explore the framework <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#applications">Discover clinical case studies <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-figure">
+          <svg id="hero-figure" role="img" aria-label="Synthetic illustration: a continuous glucose trace over 24 hours is summarised as its probability distribution."></svg>
+        </div>
+        <span class="hero-caption">From continuous data<br>to distributions.</span>
+      </div>
+    </div>
+
+    <div class="intro-strip">
+      <p>Not a single number per patient, but the full shape of their physiology.</p>
+    </div>
+
+    <!-- ============ OPPORTUNITY ============ -->
+    <section aria-labelledby="opportunity-title">
+      <div class="two-col reveal-stagger">
+        <div>
+          <span class="eyebrow">The clinical opportunity</span>
+          <h2 id="opportunity-title">Data that sees disease coming</h2>
+        </div>
+        <div>
+          <p>Digital health technologies generate high-dimensional, high-frequency data that capture human physiology and behavior in unprecedented detail.</p>
+          <p>These measurements could help predict the onset of disease years before clinical diagnosis, quantify health and disease along a continuum, and monitor individual responses to treatment to help optimize therapeutic decisions.</p>
+        </div>
+      </div>
+
+      <div class="methods reveal-stagger">
+        <div class="figure-host">
+          <figure class="mini-figure"><svg data-figure="trace"></svg></figure>
+          <span class="step">01</span>
+          <strong>Digital measurements</strong>
+          <p>Continuous signals from glucose monitors, wearables, smartphones or images.</p>
+        </div>
+        <div class="figure-host">
+          <figure class="mini-figure"><svg data-figure="densities"></svg></figure>
+          <span class="step">02</span>
+          <strong>Distributional profiles</strong>
+          <p>Each person is represented by the distribution of their measurements.</p>
+        </div>
+        <div class="figure-host">
+          <figure class="mini-figure"><svg data-figure="risk"></svg></figure>
+          <span class="step">03</span>
+          <strong>Clinical risk modeling</strong>
+          <p>Distributions enter regression, classification and survival models.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHALLENGE ============ -->
+    <section class="alt" aria-labelledby="challenge-title">
+      <div class="section-head reveal">
+        <span class="eyebrow">The challenge</span>
+        <h2 id="challenge-title">How we represent the data matters</h2>
+        <p class="lede">Conventional summaries can conceal variability, extreme events, dependencies and physiological dynamics.</p>
+      </div>
+
+      <div class="demo reveal">
+        <div class="demo-figure figure-host">
+          <svg id="same-mean-figure" role="img" aria-label="Two synthetic glucose profiles with the same mean but very different distributions."></svg>
+          <div class="legend">
+            <span><i style="background:#8aa2bb"></i>Person A</span>
+            <span><i style="background:#154677"></i>Person B</span>
+          </div>
+        </div>
+        <div class="demo-text">
+          <span class="eyebrow">Same mean, different physiology</span>
+          <div class="demo-stat">
+            <div>Mean glucose<b>140 / 140</b></div>
+          </div>
+          <div class="demo-stat">
+            <div>Time &lt; 70 mg/dL<b><span data-stat="stable.below">–</span> / <span data-stat="variable.below">–</span></b></div>
+            <div>Time &gt; 250 mg/dL<b><span data-stat="stable.above">–</span> / <span data-stat="variable.above">–</span></b></div>
+          </div>
+          <p>An average hides what the distribution shows at a glance: spread, tails and time spent at clinically relevant levels.</p>
+          <p class="footer-note" style="color:#154677;opacity:.7;margin:0">Synthetic illustration, not patient data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRAMEWORK ============ -->
+    <section id="framework" aria-labelledby="framework-title">
+      <div class="section-head reveal">
+        <span class="eyebrow">01 / The Framework</span>
+        <h2 id="framework-title">A common language for digital health</h2>
+        <p class="lede">From individual measurements to probability distributions, dynamic signatures and clinically interpretable statistical models.</p>
+      </div>
+
+      <article class="feature reveal figure-host">
+        <figure class="mini-figure"><svg data-figure="densities"></svg></figure>
+        <div>
+          <h3>Univariate Glucodensity</h3>
+          <p>A probability distribution describes the full range of a measurement: its center, dispersion, tails and multimodality. For continuous glucose monitoring (CGM), it represents the fraction of monitored time spent at each glucose level.</p>
+        </div>
+      </article>
+      <article class="feature reveal figure-host">
+        <figure class="mini-figure"><svg data-figure="contours"></svg></figure>
+        <div>
+          <h3>Multivariate Glucodensity</h3>
+          <p>Joint distributions of glucose, velocity and acceleration capture dependencies and dynamic metabolic signatures. The same principle extends to synchronized physiological channels, such as heart rate and activity.</p>
+        </div>
+      </article>
+      <article class="feature reveal figure-host">
+        <figure class="mini-figure"><svg data-figure="ridges"></svg></figure>
+        <div>
+          <h3>Longitudinal and multilevel Glucodensity</h3>
+          <p>A sequence of distributions across days, visits or disease stages captures changing physiology. Multilevel models separate individual heterogeneity from within-person variability and quantify treatment effects.</p>
+        </div>
+      </article>
+
+      <div class="two-col reveal" style="margin-top:56px">
+        <div>
+          <h3>Why a broadly applicable representation?</h3>
+        </div>
+        <div>
+          <p>For any meaningful measurable feature, a distribution can summarize its observed values across time, space, image patches or repeated measurements. The same mathematical objects support regression, classification, clustering and survival analysis across modalities.</p>
+          <p style="margin:0">Feature choice, sampling weights, normalization and measurement quality remain domain-specific.</p>
+        </div>
+      </div>
+
+      <aside class="callout reveal">
+        <h4>Scientific boundary</h4>
+        <p>A distribution is not a lossless encoding of the original signal. Temporal order and spatial arrangement may be lost; joint features, time windows, spatial coordinates and structured models can retain selected information.</p>
+      </aside>
+    </section>
+
+    <!-- ============ AI ============ -->
+    <section class="alt" aria-labelledby="ai-title">
+      <div class="section-head reveal">
+        <span class="eyebrow">01 / Framework · Distributional biomarkers and AI</span>
+        <h2 id="ai-title">Complementary to foundation models, not a replacement</h2>
+        <p class="lede">Foundation models learn representations from large-scale pretraining. Glucodensity starts from an explicitly defined statistical representation of an individual. Both address the same problem: extracting meaningful information from complex health measurements.</p>
+      </div>
+
+      <div class="reveal">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col">Dimension</th><th scope="col">Glucodensity</th><th scope="col">AI foundation models</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Representation</th><td data-label="Glucodensity">Probability distributions of defined measurements or features.</td><td data-label="Foundation models">Learned embeddings or token sequences.</td></tr>
+            <tr><th scope="row">Data and learning</th><td data-label="Glucodensity">Can use small cohorts for representation; downstream estimation still requires adequate data.</td><td data-label="Foundation models">Often rely on large-scale pretraining; adaptation needs task-specific evidence.</td></tr>
+            <tr><th scope="row">Interpretability</th><td data-label="Glucodensity">Quantiles, tails and dependencies can be inspected directly when features are meaningful.</td><td data-label="Foundation models">Latent representations may require additional interpretation.</td></tr>
+            <tr><th scope="row">Information retained</th><td data-label="Glucodensity">Order or location may be lost unless encoded explicitly.</td><td data-label="Foundation models">May retain richer contextual structure, depending on architecture and inputs.</td></tr>
+            <tr><th scope="row">Clinical inference</th><td data-label="Glucodensity">Supports explicit statistical targets, uncertainty and clinical comparisons.</td><td data-label="Foundation models">Uncertainty and clinical validity require task-specific evaluation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="reveal" style="margin-top:64px">A hybrid research strategy</h3>
+      <ol class="flow flow-wrap reveal-stagger">
+        <li><span class="step">01</span><b>Extract</b>Use a pretrained model to extract local or temporal features from images, wearable signals or other modalities.</li>
+        <li><span class="step">02</span><b>Distribute</b>Construct subject-level distributions of those features, optionally alongside clinically defined variables.</li>
+        <li><span class="step">03</span><b>Model</b>Apply distributional regression, survival models or neural networks.</li>
+        <li><span class="step">04</span><b>Compare</b>Evaluate against conventional biomarkers, pooled embeddings and sequence-aware models.</li>
+      </ol>
+
+      <aside class="callout reveal">
+        <h4>What must be demonstrated</h4>
+        <p>Identical patient-level splits, external validation when possible, discrimination, calibration, uncertainty, clinical utility, computational cost and robustness to device or population shifts. No inherent performance advantage is assumed.</p>
+      </aside>
+    </section>
+
+    <!-- ============ APPLICATIONS ============ -->
+    <section id="applications" aria-labelledby="applications-title">
+      <div class="section-head reveal">
+        <span class="eyebrow">02 / Clinical Applications</span>
+        <h2 id="applications-title">Five clinical case studies</h2>
+        <p class="lede">One representation principle, adapted to fundamentally different clinical data: from metabolism to neurodegeneration and imaging.</p>
+      </div>
+
+      <div class="case-grid reveal-stagger">
+        <article class="case-card figure-host">
+          <figure class="mini-figure"><svg data-figure="densities"></svg></figure>
+          <span class="eyebrow" style="margin-bottom:8px">01 / CGM</span>
+          <h3>Diabetes and metabolic health</h3>
+          <span class="status published">Published methodology</span>
+          <dl>
+            <dt>Question</dt><dd>Can CGM distributional profiles improve diabetes risk prediction and metabolic phenotyping beyond HbA1c, fasting glucose and conventional CGM metrics?</dd>
+            <dt>Approach</dt><dd>Univariate and joint glucose-dynamics distributions; longitudinal models for clinical trials.</dd>
+          </dl>
+        </article>
+        <article class="case-card figure-host">
+          <figure class="mini-figure"><svg data-figure="activity"></svg></figure>
+          <span class="eyebrow" style="margin-bottom:8px">02 / Accelerometry</span>
+          <h3>Physical activity and healthy aging</h3>
+          <span class="status research">Research</span>
+          <dl>
+            <dt>Question</dt><dd>Are distributional activity signatures associated with functional health and mortality beyond daily step counts?</dd>
+            <dt>Approach</dt><dd>Distributions of intensity, inactivity and daily activity windows, with repeated-day modeling. Compared against scalar activity metrics and trajectory models.</dd>
+          </dl>
+        </article>
+        <article class="case-card figure-host">
+          <figure class="mini-figure"><svg data-figure="multitrace"></svg></figure>
+          <span class="eyebrow" style="margin-bottom:8px">03 / Wearables</span>
+          <h3>Dementia and cognitive decline</h3>
+          <span class="status">Proposed</span>
+          <dl>
+            <dt>Question</dt><dd>Can changes in daily activity, sleep and behavioral regularity help characterize cognitive decline?</dd>
+            <dt>Approach</dt><dd>Joint and longitudinal distributions of wearable-derived features, linked to cognitive assessments and validated against clinical outcomes.</dd>
+          </dl>
+        </article>
+        <article class="case-card figure-host">
+          <figure class="mini-figure"><svg data-figure="risk"></svg></figure>
+          <span class="eyebrow" style="margin-bottom:8px">04 / Smartphone sensing</span>
+          <h3>Amyotrophic lateral sclerosis (ALS)</h3>
+          <span class="status research">Research stage</span>
+          <dl>
+            <dt>Question</dt><dd>Can smartphone-derived activity distributions help characterize disease progression and predict survival?</dd>
+            <dt>Approach</dt><dd>Repeated distributions of mobility features linked to functional assessments and time-to-event outcomes, accounting for censoring, missingness and small cohorts.</dd>
+          </dl>
+        </article>
+        <article class="case-card wide figure-host">
+          <figure class="mini-figure"><svg data-figure="heatmap"></svg></figure>
+          <div>
+            <span class="eyebrow" style="margin-bottom:8px">05 / Medical imaging</span>
+            <h3>Distributional imaging biomarkers</h3>
+            <span class="status">Exploratory</span>
+            <dl>
+              <dt>Question</dt><dd>Can distributions of image-derived features characterize tissue heterogeneity or systemic metabolic health?</dd>
+              <dt>Approach</dt><dd>Regional intensity, texture or pretrained image embeddings, for example from retinal fundus images, summarized as subject-level distributions and compared with spatial and foundation-model baselines.</dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="reveal" style="margin-top:72px">One representation, distinct clinical questions</h3>
+      <p class="reveal prose" style="margin-top:12px">The universal aspect is the mathematical language, not the claim that one biomarker works for every disease. Each modality needs its own clinical endpoint, data-processing protocol and validation.</p>
+      <div class="modality-row reveal-stagger">
+        <div><b>CGM</b>Distributions describe glucose exposure.</div>
+        <div><b>Accelerometry</b>Distributions describe movement.</div>
+        <div><b>Smartphone</b>Distributions describe behavioral patterns.</div>
+        <div><b>Imaging</b>Distributions describe regional feature heterogeneity.</div>
+      </div>
+
+      <aside class="callout reveal">
+        <h4>Clinical translation</h4>
+        <p>We prioritize interpretable research questions, appropriate clinical baselines, subject-level validation, uncertainty intervals and transparent evidence labels, distinguishing association, prediction and proven clinical benefit. Clinical implementation requires independent validation, calibration and prospective evidence.</p>
+      </aside>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section id="publications" class="alt" aria-labelledby="publications-title">
+      <div class="section-head reveal">
+        <span class="eyebrow">03 / Publications</span>
+        <h2 id="publications-title">Scientific evidence</h2>
+        <p class="lede">Key papers behind the framework, organized by contribution.</p>
+      </div>
+
+      <article class="paper reveal">
+        <a class="paper-image" href="https://pubmed.ncbi.nlm.nih.gov/33760665/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/paperglucodensitiesanewrepresentation.png" alt="" width="662" height="431" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <span class="paper-venue">FOUNDATIONS · Statistical Methods in Medical Research · 2021</span>
+          <h3><a href="https://pubmed.ncbi.nlm.nih.gov/33760665/" target="_blank" rel="noopener noreferrer">Glucodensities: A new representation of glucose profiles using distributional data analysis</a></h3>
+          <p class="paper-authors">Marcos Matabuena, Alexander Petersen, Juan C. Vidal, Francisco Gude</p>
+          <p>Introduces the original distributional representation of glucose profiles and its statistical motivation.</p>
+          <div class="paper-links"><a href="https://pubmed.ncbi.nlm.nih.gov/33760665/" target="_blank" rel="noopener noreferrer">Paper ↗</a></div>
+        </div>
+      </article>
+
+      <article class="paper reveal">
+        <a class="paper-image" href="https://doi.org/10.1038/s41598-025-18119-2" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/paperglucodensity.png" alt="" width="547" height="405" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <span class="paper-venue">MULTIVARIATE &amp; DYNAMIC · Scientific Reports · 2025</span>
+          <h3><a href="https://doi.org/10.1038/s41598-025-18119-2" target="_blank" rel="noopener noreferrer">Glucodensity functional profiles outperform traditional continuous glucose monitoring metrics</a></h3>
+          <p class="paper-authors">Marcos Matabuena, Rahul Ghosal, Javier Enrique Aguilar, Ayya Keshet, Robert Wagner, Carmen Fernández Merino, Juan Sánchez Castro, Vadim Zipunnikov, Jukka-Pekka Onnela, Francisco Gude</p>
+          <p>Shows why the speed and acceleration of glucose, captured jointly, add information beyond marginal summaries.</p>
+          <div class="paper-links"><a href="https://doi.org/10.1038/s41598-025-18119-2" target="_blank" rel="noopener noreferrer">Paper ↗</a></div>
+        </div>
+      </article>
+
+      <article class="paper reveal">
+        <a class="paper-image" href="https://doi.org/10.1214/26-AOAS2139" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+          <img src="assets/img/papermultilevelbueno.png" alt="" width="563" height="559" loading="lazy" decoding="async">
+        </a>
+        <div>
+          <span class="paper-venue">LONGITUDINAL · The Annals of Applied Statistics · 2026</span>
+          <h3><a href="https://doi.org/10.1214/26-AOAS2139" target="_blank" rel="noopener noreferrer">Multilevel functional distributional models with applications to continuous glucose monitoring in diabetes clinical trials</a></h3>
+          <p class="paper-authors">Marcos Matabuena, Ciprian M. Crainiceanu</p>
+          <p>Longitudinal distributional modeling of CGM in diabetes clinical trials and its relevance to treatment evaluation.</p>
+          <div class="paper-links"><a href="https://doi.org/10.1214/26-AOAS2139" target="_blank" rel="noopener noreferrer">Paper ↗</a></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ SOFTWARE ============ -->
+    <section id="software" aria-labelledby="software-title">
+      <div class="section-head reveal">
+        <span class="eyebrow">04 / Software</span>
+        <h2 id="software-title">Open-source software</h2>
+        <p class="lede">Making distributional digital health research accessible, reproducible and extensible.</p>
+      </div>
+
+      <div class="software-grid reveal-stagger">
+        <article class="software-card">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 34h32M4 34V4"/><path d="M6 33c6 0 7-20 13-20s7 20 15 20"/></svg>
+          <h3>Core Glucodensity</h3>
+          <p>Estimate, visualize and compare individual probability distributions, quantile functions and distributional distances.</p>
+        </article>
+        <article class="software-card">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="20" cy="20" rx="15" ry="7" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="7" ry="3" transform="rotate(-30 20 20)"/></svg>
+          <h3>Multivariate and longitudinal tools</h3>
+          <p>Construct joint distributions and repeated-window representations, with documented assumptions and input formats.</p>
+        </article>
+        <article class="software-card">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 34h32M4 34V4"/><path d="M6 8c8 2 14 10 30 14"/><path d="M6 8c6 6 12 18 30 22"/></svg>
+          <h3>Statistical learning and inference</h3>
+          <p>Distributional regression, classification, clustering, survival analysis, multilevel modeling and uncertainty quantification.</p>
+        </article>
+        <article class="software-card">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="12" height="12"/><rect x="24" y="4" width="12" height="12"/><rect x="4" y="24" width="12" height="12"/><path d="M24 36c3 0 3-10 6-10s3 10 6 10"/></svg>
+          <h3>AI integration and tutorials</h3>
+          <p>Build distributions from pretrained feature embeddings, with reproducible examples and comparisons against pooled representations.</p>
+        </article>
+        <article class="software-card">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="20" cy="9" rx="14" ry="5"/><path d="M6 9v22c0 3 6 5 14 5s14-2 14-5V9"/><path d="M6 20c0 3 6 5 14 5s14-2 14-5"/></svg>
+          <h3>Data and reproducibility</h3>
+          <p>Public or simulated example datasets, paper-specific scripts, licenses and dependencies. Restricted clinical data is never published.</p>
+        </article>
+        <article class="software-card">
+          <svg class="icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 12 6 20l8 8M26 12l8 8-8 8M22 8l-4 24"/></svg>
+          <h3>Status</h3>
+          <p>Only verified releases are listed as available. Planned tools are marked as under development.</p>
+        </article>
+      </div>
+
+      <div class="install reveal">
+        <div>
+          <h4>Releases are on their way</h4>
+          <p>Repositories, documentation, examples, licenses and citation information will be listed here as each tool is released.</p>
+        </div>
+        <a class="action" href="mailto:Marcos.Matabuena@mbzuai.ac.ae">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="cta-section" aria-label="Explore">
+      <div class="cta-band reveal-stagger">
+        <a href="#framework"><span class="step">01</span>Explore the framework<span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="#applications"><span class="step">02</span>Discover clinical case studies<span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="#publications"><span class="step">03</span>Read the science<span class="arrow" aria-hidden="true">↗</span></a>
+        <a href="#software"><span class="step">04</span>Access the software<span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <a href="https://mbzuai.ac.ae/" aria-label="Mohamed bin Zayed University of Artificial Intelligence">
+        <img src="assets/img/logo-mbzuai-white.svg" width="238" height="80" alt="Mohamed bin Zayed University of Artificial Intelligence" loading="lazy">
+      </a>
+      <div>
+        <p>Glucodensity</p>
+        <span>A project of Digital Biostatistics, Marcos Matabuena’s research group.</span>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <div class="footer-links">
+        <a href="https://digitalbiostatistics.github.io/">Digital Biostatistics ↗</a>
+        <a href="https://digitalbiostatistics.github.io/team/">Team ↗</a>
+        <a href="https://scholar.google.com/citations?user=qaEtbuEAAAAJ">Google Scholar ↗</a>
+        <a href="mailto:Marcos.Matabuena@mbzuai.ac.ae">Contact</a>
+      </div>
+      <span class="footer-note">Illustrations on this site are synthetic unless stated otherwise.</span>
+    </div>
+  </footer>
+</body>
+</html>
