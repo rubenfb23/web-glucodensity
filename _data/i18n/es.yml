@@ -14,7 +14,7 @@ nav:
   language: "Elegir idioma"
   home: "Inicio"
   framework: "Marco"
-  mathematics: "Matemáticas"
+  mathematics: "Cómo funciona"
   applications: "Aplicaciones clínicas"
   publications: "Publicaciones"
   code: "Código"
@@ -86,7 +86,7 @@ home:
         title: "El marco"
         text: "Glucodensidades univariantes, multivariantes y longitudinales, y su relación con la IA moderna."
       - path: mathematics/
-        title: "Las matemáticas"
+        title: "Cómo funciona"
         text: "Definiciones, estimación, geometría de Wasserstein y regresión distribucional."
       - path: applications/
         title: "Aplicaciones clínicas"
@@ -172,7 +172,7 @@ framework:
     demonstrate_text: "Particiones idénticas a nivel de paciente, validación externa cuando sea posible, discriminación, calibración, incertidumbre, utilidad clínica, coste computacional y robustez a cambios de dispositivo o de población. No se presupone ninguna ventaja de rendimiento."
 
 mathematics:
-  eyebrow: "02 / Matemáticas"
+  eyebrow: "02 / Cómo funciona"
   title: "La idea detrás de la glucodensidad"
   lede: "Cómo una serie temporal se convierte en una distribución de probabilidad y cómo las distribuciones se comparan, se promedian y se usan en modelos estadísticos."
   toc: "En esta página"

@@ -15,7 +15,7 @@ nav:
   language: "Choose language"
   home: "Home"
   framework: "Framework"
-  mathematics: "Mathematics"
+  mathematics: "How it works"
   applications: "Clinical applications"
   publications: "Publications"
   code: "Code"
@@ -87,7 +87,7 @@ home:
         title: "The framework"
         text: "Univariate, multivariate and longitudinal glucodensities, and how they relate to modern AI."
       - path: mathematics/
-        title: "The mathematics"
+        title: "How it works"
         text: "Definitions, estimation, Wasserstein geometry and distributional regression."
       - path: applications/
         title: "Clinical applications"
@@ -173,7 +173,7 @@ framework:
     demonstrate_text: "Identical patient-level splits, external validation when possible, discrimination, calibration, uncertainty, clinical utility, computational cost and robustness to device or population shifts. No inherent performance advantage is assumed."
 
 mathematics:
-  eyebrow: "02 / Mathematics"
+  eyebrow: "02 / How it works"
   title: "The idea behind glucodensity"
   lede: "How a time series becomes a probability distribution, and how distributions are compared, averaged and used in statistical models."
   toc: "On this page"

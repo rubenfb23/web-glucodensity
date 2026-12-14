@@ -14,7 +14,7 @@ nav:
   language: "Wybierz język"
   home: "Strona główna"
   framework: "Ramy"
-  mathematics: "Matematyka"
+  mathematics: "Jak to działa"
   applications: "Zastosowania kliniczne"
   publications: "Publikacje"
   code: "Kod"
@@ -86,7 +86,7 @@ home:
         title: "Ramy"
         text: "Glukodensje jednowymiarowe, wielowymiarowe i podłużne oraz ich związek z nowoczesną SI."
       - path: mathematics/
-        title: "Matematyka"
+        title: "Jak to działa"
         text: "Definicje, estymacja, geometria Wassersteina i regresja rozkładowa."
       - path: applications/
         title: "Zastosowania kliniczne"
@@ -172,7 +172,7 @@ framework:
     demonstrate_text: "Identyczne podziały na poziomie pacjenta, walidację zewnętrzną, gdy to możliwe, dyskryminację, kalibrację, niepewność, użyteczność kliniczną, koszt obliczeniowy i odporność na zmiany urządzeń lub populacji. Żadna przewaga wydajności nie jest zakładana z góry."
 
 mathematics:
-  eyebrow: "02 / Matematyka"
+  eyebrow: "02 / Jak to działa"
   title: "Idea glukodensji"
   lede: "Jak szereg czasowy staje się rozkładem prawdopodobieństwa i jak rozkłady się porównuje, uśrednia i wykorzystuje w modelach statystycznych."
   toc: "Na tej stronie"

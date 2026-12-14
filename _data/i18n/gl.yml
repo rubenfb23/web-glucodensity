@@ -14,7 +14,7 @@ nav:
   language: "Escoller idioma"
   home: "Inicio"
   framework: "Marco"
-  mathematics: "Matemáticas"
+  mathematics: "Como funciona"
   applications: "Aplicacións clínicas"
   publications: "Publicacións"
   code: "Código"
@@ -86,7 +86,7 @@ home:
         title: "O marco"
         text: "Glucodensidades univariantes, multivariantes e lonxitudinais, e a súa relación coa IA moderna."
       - path: mathematics/
-        title: "As matemáticas"
+        title: "Como funciona"
         text: "Definicións, estimación, xeometría de Wasserstein e regresión distribucional."
       - path: applications/
         title: "Aplicacións clínicas"
@@ -172,7 +172,7 @@ framework:
     demonstrate_text: "Particións idénticas a nivel de paciente, validación externa cando sexa posible, discriminación, calibración, incerteza, utilidade clínica, custo computacional e robustez a cambios de dispositivo ou de poboación. Non se presupón ningunha vantaxe de rendemento."
 
 mathematics:
-  eyebrow: "02 / Matemáticas"
+  eyebrow: "02 / Como funciona"
   title: "A idea detrás da glucodensidade"
   lede: "Como unha serie temporal se converte nunha distribución de probabilidade e como as distribucións se comparan, se promedian e se usan en modelos estatísticos."
   toc: "Nesta páxina"
