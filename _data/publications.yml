@@ -1,0 +1,179 @@
+# Publications related to Glucodensity and distributional digital biomarkers.
+# Source: Digital Biostatistics research section. topic: cgm | activity | methods | other.
+# status: published | preprint. Keep newest first.
+
+- title: "Conformal and kNN Predictive Uncertainty Quantification Algorithms in Metric Spaces"
+  authors: "Gábor Lugosi, Marcos Matabuena"
+  venue: "arXiv"
+  date: 2026-06-23
+  link: https://arxiv.org/abs/2507.15741
+  topic: methods
+  status: preprint
+
+- title: "Random-Effects Algorithm for Random Objects in Metric Spaces"
+  authors: "Marcos Matabuena, Mateo Cámara"
+  venue: "arXiv"
+  date: 2026-05-05
+  link: https://arxiv.org/abs/2605.02693
+  topic: methods
+  status: preprint
+
+- title: "Continuous-Time Learning of Probability Distributions: A Case Study in a Digital Trial of Young Children with Type 1 Diabetes"
+  authors: "Antonio Álvarez-López, Marcos Matabuena"
+  venue: "arXiv"
+  date: 2026-03-26
+  link: https://arxiv.org/abs/2603.24427
+  topic: cgm
+  status: preprint
+
+- title: "Multilevel functional distributional models with applications to continuous glucose monitoring in diabetes clinical trials"
+  authors: "Marcos Matabuena, Ciprian M. Crainiceanu"
+  venue: "The Annals of Applied Statistics"
+  date: 2026-03-01
+  link: https://doi.org/10.1214/26-AOAS2139
+  topic: cgm
+  status: published
+
+- title: "Glucodensity-Based Models Outperform Time in Range and Glycemia Risk Index in Prediction Models"
+  authors: "Mandy M. Shao, Agatha F. Scheideman, David C. Klonoff, Francisco Gude, Marcos Matabuena"
+  venue: "Journal of Diabetes Science and Technology"
+  date: 2026-02-23
+  link: https://doi.org/10.1177/19322968261421954
+  topic: cgm
+  status: published
+
+- title: "Survival on Image Regression With Application to Partially Functional Distributional Representation of Physical Activity"
+  authors: "Rahul Ghosal, Sunwoo Emma Cho, Marcos Matabuena"
+  venue: "Statistical Analysis and Data Mining: An ASA Data Science Journal"
+  date: 2026-02-01
+  link: https://doi.org/10.1002/sam.70068
+  topic: activity
+  status: published
+
+- title: "Exploratory analysis of smartphone-based step counts as a digital biomarker for survival in ALS patients"
+  authors: "Marcos Matabuena, Marcin Straczkiewicz, Narghes Calcagno, Katherine M. Burke, Timothy B. Royse, Amrita Iyer, Kendall T. Carney, Sydney Hall, James D. Berry, Jukka-Pekka Onnela"
+  venue: "Frontiers in Digital Health"
+  date: 2026-01-29
+  link: https://doi.org/10.3389/fdgth.2025.1705368
+  topic: other
+  status: published
+
+- title: "Beyond scalar metrics: functional data analysis of postprandial continuous glucose monitoring in the AEGIS study"
+  authors: "Marcos Matabuena, Joseph Sartini, Francisco Gude"
+  venue: "BMC Medical Research Methodology"
+  date: 2026-01-24
+  link: https://doi.org/10.1186/s12874-025-02748-2
+  topic: cgm
+  status: published
+
+- title: "Distributional Random Forests for Complex Survey Designs on Reproducing Kernel Hilbert Spaces"
+  authors: "Yating Zou, Marcos Matabuena, Michael R. Kosorok"
+  venue: "arXiv"
+  date: 2026-01-07
+  link: https://arxiv.org/abs/2512.08179
+  topic: methods
+  status: preprint
+
+- title: "Daily Physical Activity Patterns Enhance Mortality Prediction in NHANES 2011-2014: A Comparative Study Across Classical, Machine Learning, and Deep Learning Models Using Accelerometer Data"
+  authors: "Srimanta Ghosh, Sunwoo Emma Cho, Yuanzhen Yue, Marcos Matabuena, Enakshi Saha, Rahul Ghosal"
+  venue: "Journal for the Measurement of Physical Behaviour"
+  date: 2026-01-01
+  link: https://doi.org/10.1123/jmpb.2025-0052
+  topic: activity
+  status: published
+
+- title: "Glucodensity functional profiles outperform traditional continuous glucose monitoring metrics"
+  authors: "Marcos Matabuena, Rahul Ghosal, Javier Enrique Aguilar, Ayya Keshet, Robert Wagner, Carmen Fernández Merino, Juan Sánchez Castro, Vadim Zipunnikov, Jukka-Pekka Onnela, Francisco Gude"
+  venue: "Scientific Reports"
+  date: 2025-09-29
+  link: https://doi.org/10.1038/s41598-025-18119-2
+  topic: cgm
+  status: published
+
+- title: "Continuous Temporal Learning of Probability Distributions via Neural ODEs with Applications in Continuous Glucose Monitoring Data"
+  authors: "Antonio Álvarez-López, Marcos Matabuena"
+  venue: "arXiv"
+  date: 2025-09-18
+  link: https://arxiv.org/abs/2505.08698
+  topic: cgm
+  status: preprint
+
+- title: "Distributional Data Analysis Uncovers Hundreds of Novel and Heritable Phenomic Features from Temporal Cotton and Maize Drone Imagery"
+  authors: "Aaron J. DeSalvio, Marcos Matabuena, Alper Adak, Mustafa A. Arik, Serina M. DeSalvio, …, Shawn M. Kaeppler, Dayane C. Lima, Candice N. Hirsch, Addie Thompson, David M. Stelly"
+  venue: "openRxiv"
+  date: 2025-09-07
+  link: https://doi.org/10.1101/2025.09.05.674557
+  topic: other
+  status: preprint
+
+- title: "Optimal Cut-Point Estimation for Functional Digital Biomarkers: Application to Diabetes Risk Stratification via Continuous Glucose Monitoring"
+  authors: "Oscar Lado-Baleato, Carla Díaz-Louza, Francisco Gude, Marcos Matabuena"
+  venue: "arXiv"
+  date: 2025-03-11
+  link: https://arxiv.org/abs/2404.09716
+  topic: cgm
+  status: preprint
+
+- title: "Predicting distributions of physical activity profiles in the National Health and Nutrition Examination Survey database using a partially linear Fr√©chet single index model"
+  authors: "Marcos Matabuena, Aritra Ghosal, Wendy Meiring, Alexander Petersen"
+  venue: "Biostatistics"
+  date: 2024-12-31
+  link: https://doi.org/10.1093/biostatistics/kxaf013
+  topic: activity
+  status: published
+
+- title: "Exploring the Interplay Between Physical Activity, Dietary Patterns, Diabetes, and All-Cause Mortality in the U.S.A. Population, NHANES 2011-2014: A Distributional Data Analysis Perspective"
+  authors: "Marcos Matabuena, Anxo Carreira, Robert Wagner, Miguel Sousa, Miguel Saavedra, Rahul Ghosal, JP Onnela, Lucimere Bohn"
+  venue: "Research Square"
+  date: 2024-11-15
+  link: https://doi.org/10.21203/rs.3.rs-5314139/v1
+  topic: activity
+  status: preprint
+
+- title: "Exploring the association between daily distributional patterns of physical activity and cardiovascular mortality risk among older adults in NHANES 2003-2006"
+  authors: "Sunwoo Emma Cho, Enakshi Saha, Marcos Matabuena, Jingkai Wei, Rahul Ghosal"
+  venue: "Annals of Epidemiology"
+  date: 2024-11-01
+  link: https://doi.org/10.1016/j.annepidem.2024.10.001
+  topic: activity
+  status: published
+
+- title: "Multivariate scalar on multidimensional distribution regression with application to modeling the association between physical activity and cognitive functions"
+  authors: "Rahul Ghosal, Marcos Matabuena"
+  venue: "Biometrical Journal"
+  date: 2024-09-22
+  link: https://doi.org/10.1002/bimj.202400042
+  topic: activity
+  status: published
+
+- title: "Uncertainty quantification in metric spaces"
+  authors: "Gábor Lugosi, Marcos Matabuena"
+  venue: "arXiv"
+  date: 2024-05-09
+  link: https://arxiv.org/abs/2405.05110
+  topic: methods
+  status: preprint
+
+- title: "Personalized Imputation in metric spaces via conformal prediction: Applications in Predicting Diabetes Development with Continuous Glucose Monitoring Information"
+  authors: "Marcos Matabuena, Carla Díaz-Louzao, Rahul Ghosal, Francisco Gude"
+  venue: "arXiv"
+  date: 2024-03-28
+  link: https://arxiv.org/abs/2403.18069
+  topic: cgm
+  status: preprint
+
+- title: "Insulin glargine 300 U/ml versus insulin degludec 100 U/ml improves nocturnal glycaemic control and variability in type 1 diabetes under routine clinical practice: A glucodensities-based post hoc analysis of the OneCare study"
+  authors: "Fernando Gomez‐Peralta, Ana Chico Ballesteros, Amparo Marco Martínez, Begoña Pérez Corral, Ignacio Conget Donlo, Paulina Fuentealba Melo, Fernando Zaragozá Arnáez, Marcos Matabuena Rodríguez"
+  venue: "Diabetes, Obesity and Metabolism"
+  date: 2024-02-20
+  link: https://doi.org/10.1111/dom.15496
+  topic: cgm
+  status: published
+
+- title: "Glucodensities: A new representation of glucose profiles using distributional data analysis"
+  authors: "Marcos Matabuena, Alexander Petersen, Juan C Vidal, Francisco Gude"
+  venue: "Statistical Methods in Medical Research"
+  date: 2021-06-01
+  link: https://pubmed.ncbi.nlm.nih.gov/33760665/
+  topic: cgm
+  status: published

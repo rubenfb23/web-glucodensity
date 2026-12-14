@@ -1,0 +1,67 @@
+---
+layout: default
+---
+{%- include setup.html -%}
+{%- assign f = t.framework -%}
+{% include page-head.html eyebrow=f.eyebrow title=f.title lede=f.lede %}
+
+<section aria-label="{{ f.title }}">
+  {%- assign framework_figures = "densities,contours,ridges" | split: "," -%}
+  {%- for level in f.levels %}
+  <article class="feature reveal figure-host">
+    <figure class="mini-figure"><svg data-figure="{{ framework_figures[forloop.index0] }}"></svg></figure>
+    <div>
+      <span class="eyebrow">0{{ forloop.index }}</span>
+      <h3>{{ level.title }}</h3>
+      <p>{{ level.text }}</p>
+    </div>
+  </article>
+  {%- endfor %}
+
+  <div class="two-col reveal spaced">
+    <div><h3>{{ f.broad.title }}</h3></div>
+    <div>
+      {%- for paragraph in f.broad.paragraphs %}
+      <p>{{ paragraph }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+
+  <aside class="callout reveal">
+    <h4>{{ f.boundary.title }}</h4>
+    <p>{{ f.boundary.text }}</p>
+  </aside>
+  <p class="reveal spaced-sm"><a class="text-link dark" href="{{ lang_root }}mathematics/">{{ f.math_link }} <span class="arrow" aria-hidden="true">↗</span></a></p>
+</section>
+
+<section class="alt" aria-labelledby="ai-title">
+  <div class="section-head reveal">
+    <span class="eyebrow">{{ f.ai.eyebrow }}</span>
+    <h2 id="ai-title">{{ f.ai.title }}</h2>
+    <p class="lede">{{ f.ai.lede }}</p>
+  </div>
+  <div class="reveal">
+    <table class="compare">
+      <thead>
+        <tr><th scope="col">{{ f.ai.columns[0] }}</th><th scope="col">Glucodensity</th><th scope="col">{{ f.ai.columns[1] }}</th></tr>
+      </thead>
+      <tbody>
+        {%- for row in f.ai.rows %}
+        <tr><th scope="row">{{ row.dimension }}</th><td data-label="Glucodensity">{{ row.glucodensity }}</td><td data-label="{{ f.ai.columns[1] }}">{{ row.foundation }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="reveal spaced">{{ f.ai.hybrid_title }}</h3>
+  <ol class="flow reveal-stagger">
+    {%- for step in f.ai.hybrid %}
+    <li><span class="step">0{{ forloop.index }}</span><b>{{ step.title }}</b>{{ step.text }}</li>
+    {%- endfor %}
+  </ol>
+
+  <aside class="callout reveal">
+    <h4>{{ f.ai.demonstrate_title }}</h4>
+    <p>{{ f.ai.demonstrate_text }}</p>
+  </aside>
+</section>

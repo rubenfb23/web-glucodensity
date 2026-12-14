@@ -1,0 +1,395 @@
+# English (source language). Every other file in this folder must have exactly the same keys.
+# Inline maths: use \( … \) and keep those strings in single quotes or block scalars (>-).
+
+meta:
+  description: "Glucodensity: a distributional framework for digital health measurements and precision medicine."
+
+common:
+  mbzuai: "Mohamed bin Zayed University of Artificial Intelligence"
+  synthetic: "Synthetic illustration, not patient data."
+
+nav:
+  label: "Main navigation"
+  skip: "Skip to content"
+  menu: "Menu"
+  language: "Choose language"
+  home: "Home"
+  framework: "Framework"
+  mathematics: "Mathematics"
+  applications: "Clinical applications"
+  publications: "Publications"
+  code: "Code"
+  contact: "Contact"
+
+header:
+  caption: "Marcos Matabuena’s research group"
+
+footer:
+  tagline: "A project of Digital Biostatistics at MBZUAI."
+  note: "Illustrations on this site are synthetic unless stated otherwise."
+
+figures:
+  time: "Time"
+  time_of_day: "Time of day"
+  measurement_value: "Measurement value"
+  follow_up: "Follow-up time"
+  joint_space: "Joint feature space"
+  repeated_windows: "Repeated windows"
+  spatial_features: "Spatial features"
+  cgm_24h: "CGM · 24 h"
+  glucodensity: "Glucodensity"
+  glucose_24h: "Glucose over 24 h (mg/dL)"
+  distribution: "Distribution"
+  glucose_axis: "Glucose (mg/dL)"
+  density_axis: "Density"
+  vault_wrong: "Incorrect password."
+
+home:
+  title: "Shaping the Future of Digital Biomarkers"
+  eyebrow: "Clinical science · Statistical innovation · Open-source software"
+  intro: "A distributional framework for digital health measurements and precision medicine."
+  description: "Glucodensity uses probability distributions, their joint structure and their evolution over time as a common language for interpretable digital biomarkers across modalities."
+  cta_primary: "Explore the framework"
+  cta_secondary: "Discover clinical case studies"
+  hero_figure_label: "Synthetic illustration: a continuous glucose trace over 24 hours is summarized as its probability distribution."
+  hero_caption: "From continuous data to distributions."
+  strip: "Not a single number per patient, but the full shape of their physiology."
+  opportunity:
+    eyebrow: "The clinical opportunity"
+    title: "Data that could anticipate disease"
+    paragraphs:
+      - "Digital health technologies generate high-dimensional, high-frequency data that capture human physiology and behavior in unprecedented detail."
+      - "These measurements could help predict the onset of disease years before clinical diagnosis, quantify health and disease along a continuum, and monitor individual responses to treatment to help optimize therapeutic decisions."
+  pipeline:
+    - title: "Digital measurements"
+      text: "Continuous signals from glucose monitors, wearables, smartphones or images."
+    - title: "Distributional profiles"
+      text: "Each person is represented by the distribution of their measurements."
+    - title: "Clinical risk modeling"
+      text: "Distributions enter regression, classification and survival models."
+  challenge:
+    eyebrow: "The challenge"
+    title: "How we represent the data matters"
+    lede: "Conventional summaries can conceal variability, extreme events, dependencies and physiological dynamics."
+    figure_label: "Two synthetic glucose profiles with the same mean but very different distributions."
+    person_a: "Person A"
+    person_b: "Person B"
+    demo_title: "Same mean, different physiology"
+    mean: "Mean glucose (mg/dL)"
+    below: "Time < 70 mg/dL"
+    above: "Time > 250 mg/dL"
+    text: "An average hides what the distribution shows at a glance: spread, tails and time spent at clinically relevant levels."
+  explore:
+    eyebrow: "Explore"
+    title: "One idea, four ways in"
+    cards:
+      - path: framework/
+        title: "The framework"
+        text: "Univariate, multivariate and longitudinal glucodensities, and how they relate to modern AI."
+      - path: mathematics/
+        title: "The mathematics"
+        text: "Definitions, estimation, Wasserstein geometry and distributional regression."
+      - path: applications/
+        title: "Clinical applications"
+        text: "Diabetes, physical activity, cognitive decline, ALS and imaging."
+      - path: code/
+        title: "Code"
+        text: "Open-source R tools to estimate and model glucodensities."
+  evidence:
+    eyebrow: "Evidence"
+    title: "Glucose dynamics add predictive information"
+    lede: "In the AEGIS cohort, adding glucodensities of glucose, speed and acceleration to age, HbA1c and fasting glucose improved the prediction of long-term glycemic outcomes over conventional CGM metrics."
+    stats:
+      - value: "+23%"
+        label: "adjusted R² for HbA1c at 5 years"
+      - value: "+41%"
+        label: "adjusted R² for fasting glucose at 5 years"
+      - value: "581"
+        label: "participants with CGM in the AEGIS study"
+    source: "Sources: Matabuena et al., Scientific Reports (2025); Matabuena et al., Statistical Methods in Medical Research (2021). Improvements are relative to the model with conventional CGM metrics."
+    cta: "Read the science"
+  cta_band:
+    - path: framework/
+      label: "Explore the framework"
+    - path: applications/
+      label: "Discover clinical case studies"
+    - path: publications/
+      label: "Read the science"
+    - path: code/
+      label: "Access the software"
+
+framework:
+  eyebrow: "01 / Framework"
+  title: "A common language for digital health"
+  lede: "From individual measurements to probability distributions, dynamic signatures and clinically interpretable statistical models."
+  levels:
+    - title: "Univariate Glucodensity"
+      text: "A probability distribution describes the full range of a measurement: its center, dispersion, tails and multimodality. For continuous glucose monitoring (CGM), it represents the fraction of monitored time spent at each glucose level."
+    - title: "Multivariate Glucodensity"
+      text: "Joint distributions of glucose, velocity and acceleration capture dependencies and dynamic metabolic signatures. The same principle extends to synchronized physiological channels, such as heart rate and activity."
+    - title: "Longitudinal and multilevel Glucodensity"
+      text: "A sequence of distributions across days, visits or disease stages captures changing physiology. Multilevel models separate individual heterogeneity from within-person variability and quantify treatment effects."
+  broad:
+    title: "Why a broadly applicable representation?"
+    paragraphs:
+      - "For any meaningful measurable feature, a distribution can summarize its observed values across time, space, image patches or repeated measurements. The same mathematical objects support regression, classification, clustering and survival analysis across modalities."
+      - "Feature choice, sampling weights, normalization and measurement quality remain domain-specific."
+  boundary:
+    title: "Scientific boundary"
+    text: "A distribution is not a lossless encoding of the original signal. Temporal order and spatial arrangement may be lost; joint features, time windows, spatial coordinates and structured models can retain selected information."
+  math_link: "See the formal definitions"
+  ai:
+    eyebrow: "Distributional biomarkers and AI"
+    title: "Complementary to foundation models, not a replacement"
+    lede: "Foundation models learn representations from large-scale pretraining. Glucodensity starts from an explicitly defined statistical representation of an individual. Both address the same problem: extracting meaningful information from complex health measurements."
+    columns: ["Dimension", "AI foundation models"]
+    rows:
+      - dimension: "Representation"
+        glucodensity: "Probability distributions of defined measurements or features."
+        foundation: "Learned embeddings or token sequences."
+      - dimension: "Data and learning"
+        glucodensity: "Can use small cohorts for representation; downstream estimation still requires adequate data."
+        foundation: "Often rely on large-scale pretraining; adaptation needs task-specific evidence."
+      - dimension: "Interpretability"
+        glucodensity: "Quantiles, tails and dependencies can be inspected directly when features are meaningful."
+        foundation: "Latent representations may require additional interpretation."
+      - dimension: "Information retained"
+        glucodensity: "Order or location may be lost unless encoded explicitly."
+        foundation: "May retain richer contextual structure, depending on architecture and inputs."
+      - dimension: "Clinical inference"
+        glucodensity: "Supports explicit statistical targets, uncertainty and clinical comparisons."
+        foundation: "Uncertainty and clinical validity require task-specific evaluation."
+    hybrid_title: "A hybrid research strategy"
+    hybrid:
+      - title: "Extract"
+        text: "Use a pretrained model to extract local or temporal features from images, wearable signals or other modalities."
+      - title: "Distribute"
+        text: "Construct subject-level distributions of those features, optionally alongside clinically defined variables."
+      - title: "Model"
+        text: "Apply distributional regression, survival models or neural networks."
+      - title: "Compare"
+        text: "Evaluate against conventional biomarkers, pooled embeddings and sequence-aware models."
+    demonstrate_title: "What must be demonstrated"
+    demonstrate_text: "Identical patient-level splits, external validation when possible, discrimination, calibration, uncertainty, clinical utility, computational cost and robustness to device or population shifts. No inherent performance advantage is assumed."
+
+mathematics:
+  eyebrow: "02 / Mathematics"
+  title: "The idea behind glucodensity"
+  lede: "How a time series becomes a probability distribution, and how distributions are compared, averaged and used in statistical models."
+  toc: "On this page"
+  draft:
+    title: "Draft for scientific review"
+    text: "This page summarizes the formulation in the published papers. Notation and content are pending review by the research team."
+  blocks:
+    - title: "From a time series to a distribution"
+      paragraphs:
+        - 'For person \(i\), a monitor records glucose values \(G_{ij} = Y_i(t_{ij})\) at times \(t_{ij}\) over an observation window \([0, T_i]\), where \(Y_i(t)\) is the underlying continuous glucose process.'
+        - 'The glucodensity is the density \(f_i\) of the proportion of time spent below each glucose level \(x\). It does not depend on the number of readings, the sampling interval or the length of the monitoring period.'
+    - title: "Time in range is a special case"
+      paragraphs:
+        - 'Time in range measures the fraction of time between two fixed thresholds. It is exactly the area of the glucodensity between those thresholds, so glucodensity keeps all the information of every possible range at once.'
+        - 'Move the thresholds below to see how time in range is read off the distribution.'
+    - title: "Estimation"
+      paragraphs:
+        - 'Neither \(F_i\) nor \(f_i\) is observed directly. In practice, \(f_i\) is estimated non-parametrically, for example with a kernel estimator, and the quantile function \(Q_i = F_i^{-1}\) is estimated from the empirical distribution of the readings.'
+      where: 'Here \(K\) is a kernel and \(h\) a bandwidth, chosen by a rule of thumb or cross-validation.'
+    - title: "Multivariate glucodensity"
+      paragraphs:
+        - 'Glucose trajectories are first smoothed with a penalized B-spline expansion. Their first and second derivatives give the speed and acceleration of glucose change, and the joint distribution of the three captures dynamic metabolic signatures.'
+      where: 'The joint density is estimated with a multivariate kernel \(K_{\mathbf{H}}\) whose bandwidth matrix \(\mathbf{H}\) is symmetric and positive definite.'
+    - title: "A geometry for distributions"
+      paragraphs:
+        - 'Densities are constrained objects: they are non-negative and integrate to one, so ordinary functional data methods can mislead. Glucodensities are compared with the 2-Wasserstein distance, which acts on quantile functions and has a natural interpretation in optimal transport.'
+        - 'Means and variances generalize to Fréchet means and variances. Under the Wasserstein metric, the quantile function of the mean distribution is the average of the individual quantile functions.'
+    - title: "Distributional regression"
+      paragraphs:
+        - 'With a distribution as predictor, a scalar outcome \(R_i\) (for example future HbA1c) is modeled with an additive functional model on the quantile functions \(Q_{ik}\) of glucose, speed and acceleration, alongside covariates \(\mathbf{X}_i\). The unknown surfaces \(\mathcal{F}_k\) are estimated with penalized tensor-product splines.'
+        - 'With a distribution as response, Fréchet (Wasserstein) regression models how the whole glucodensity changes with covariates. Kernel regression with the Wasserstein distance offers a non-parametric alternative.'
+    - title: "Testing and clustering"
+      paragraphs:
+        - 'Two groups of glucodensities can be compared with ANOVA-type tests for location and scale in Wasserstein space, or with the energy distance to detect any distributional difference. Energy clustering with the Wasserstein distance groups people with similar glucose profiles.'
+    - title: "Longitudinal and multilevel models"
+      paragraphs:
+        - 'When the same person is monitored at several visits, the quantile function at visit \(j\) can be decomposed into a population mean, covariate effects, a subject-level deviation \(U_i\) and a visit-level deviation \(W_{ij}\). This separates individual heterogeneity from within-person variability and lets treatment effects be estimated on the whole distribution.'
+      where: 'Illustrative notation for the multilevel functional distributional model; see the 2026 paper in The Annals of Applied Statistics for the exact formulation.'
+  widget:
+    label: "Synthetic glucodensity with the area between two glucose thresholds shaded."
+    lower: "Lower threshold"
+    upper: "Upper threshold"
+    result: "of the time between the two thresholds"
+    note: "Synthetic glucodensity for illustration."
+  boundary:
+    title: "Scientific boundary"
+    text: "A marginal distribution forgets the order in which values occurred. Speed, acceleration, time windows and multilevel structure recover selected temporal information, but no distributional summary is a lossless encoding of the signal."
+  references: "Based on Matabuena et al., Statistical Methods in Medical Research (2021); Matabuena et al., Scientific Reports (2025); Matabuena and Crainiceanu, The Annals of Applied Statistics (2026)."
+
+applications:
+  eyebrow: "03 / Clinical applications"
+  title: "Five clinical case studies"
+  lede: "One representation principle, adapted to fundamentally different clinical data: from metabolism to neurodegeneration and imaging."
+  labels:
+    question: "Question"
+    approach: "Approach"
+    papers: "Related publications"
+  cases:
+    - modality: "CGM"
+      title: "Diabetes and metabolic health"
+      status: "Published"
+      question: "Can CGM distributional profiles improve diabetes risk prediction and metabolic phenotyping beyond HbA1c, fasting glucose and conventional CGM metrics?"
+      approach: "Univariate and joint glucose-dynamics distributions; longitudinal models for clinical trials."
+      papers:
+        - "Glucodensity functional profiles outperform traditional continuous glucose monitoring metrics"
+        - "Multilevel functional distributional models with applications to continuous glucose monitoring in diabetes clinical trials"
+        - "Insulin glargine 300 U/ml versus insulin degludec 100 U/ml improves nocturnal glycaemic control and variability in type 1 diabetes under routine clinical practice: A glucodensities-based post hoc analysis of the OneCare study"
+    - modality: "Accelerometry"
+      title: "Physical activity and healthy aging"
+      status: "Published"
+      question: "Are distributional activity signatures associated with functional health and mortality beyond daily step counts?"
+      approach: "Distributions of intensity, inactivity and daily activity windows, with repeated-day modeling, compared against scalar activity metrics and trajectory models."
+      papers:
+        - "Exploring the association between daily distributional patterns of physical activity and cardiovascular mortality risk among older adults in NHANES 2003-2006"
+        - "Predicting distributions of physical activity profiles in the National Health and Nutrition Examination Survey database using a partially linear Fréchet single index model"
+    - modality: "Wearables"
+      title: "Cognitive function and decline"
+      status: "Published"
+      question: "Can daily activity, sleep and behavioral regularity, represented as distributions, help characterize cognitive function and its decline?"
+      approach: "Joint and longitudinal distributions of wearable-derived features, linked to cognitive assessments and validated against clinical outcomes."
+      papers:
+        - "Multivariate scalar on multidimensional distribution regression with application to modeling the association between physical activity and cognitive functions"
+    - modality: "Smartphone sensing"
+      title: "Amyotrophic lateral sclerosis (ALS)"
+      status: "Published"
+      question: "Can smartphone-derived activity help characterize disease progression and predict survival?"
+      approach: "Repeated summaries of mobility features linked to functional assessments and time-to-event outcomes, accounting for censoring, missingness and small cohorts."
+      papers:
+        - "Exploratory analysis of smartphone-based step counts as a digital biomarker for survival in ALS patients"
+    - modality: "Imaging"
+      title: "Distributional imaging biomarkers"
+      status: "Exploratory"
+      question: "Can distributions of image-derived features characterize tissue heterogeneity or systemic metabolic health?"
+      approach: "Regional intensity, texture or pretrained image embeddings, for example from retinal fundus images, summarized as subject-level distributions and compared with spatial and foundation-model baselines."
+      papers:
+        - "Distributional Data Analysis Uncovers Hundreds of Novel and Heritable Phenomic Features from Temporal Cotton and Maize Drone Imagery"
+  universal:
+    title: "One representation, distinct clinical questions"
+    text: "The universal aspect is the mathematical language, not the claim that one biomarker works for every disease. Each modality needs its own clinical endpoint, data-processing protocol and validation."
+    modalities:
+      - name: "CGM"
+        text: "Distributions describe glucose exposure."
+      - name: "Accelerometry"
+        text: "Distributions describe movement."
+      - name: "Smartphone"
+        text: "Distributions describe behavioral patterns."
+      - name: "Imaging"
+        text: "Distributions describe regional feature heterogeneity."
+  translation:
+    title: "Clinical translation"
+    text: "We prioritize interpretable research questions, appropriate clinical baselines, subject-level validation, uncertainty intervals and transparent evidence labels, distinguishing association, prediction and proven clinical benefit. Clinical implementation requires independent validation, calibration and prospective evidence."
+
+publications:
+  eyebrow: "04 / Publications"
+  title: "Scientific evidence"
+  lede: "Key papers behind the framework, followed by the full list of related work."
+  featured_title: "Featured papers"
+  read_paper: "Read the paper"
+  featured:
+    - title: "Glucodensities: A new representation of glucose profiles using distributional data analysis"
+      contribution: "Foundations"
+      image: /assets/img/paperglucodensitiesanewrepresentation.png
+      summary: "Introduces the glucodensity, a natural generalization of time in range, and shows that it captures clinical biomarkers better than conventional CGM summaries in the AEGIS study."
+    - title: "Glucodensity functional profiles outperform traditional continuous glucose monitoring metrics"
+      contribution: "Multivariate and dynamic"
+      image: /assets/img/paperglucodensity.png
+      summary: "Adds glucose speed and acceleration to the glucodensity and improves the prediction of HbA1c and fasting glucose at five and eight years by more than 20% in adjusted R²."
+    - title: "Glucodensity-Based Models Outperform Time in Range and Glycemia Risk Index in Prediction Models"
+      contribution: "Independent comparison"
+      figure: densities
+      summary: "Adding time in range or the Glycemia Risk Index to conventional models barely changes their performance, while glucodensity-based models remain better predictors of future glycemia."
+    - title: "Multilevel functional distributional models with applications to continuous glucose monitoring in diabetes clinical trials"
+      contribution: "Longitudinal"
+      image: /assets/img/papermultilevelbueno.png
+      summary: "Models repeated glucodensities in clinical trials, separating between- and within-person variability to evaluate treatment effects on the whole glucose distribution."
+  archive_title: "All related publications"
+  archive_lede: "Distributional methods for digital health from Digital Biostatistics and collaborators, newest first."
+  filter_label: "Filter by topic"
+  search_label: "Search publications"
+  search_placeholder: "Search by title, author or journal"
+  count_suffix: "publications"
+  empty: "No publications match your search."
+  topics:
+    all: "All"
+    cgm: "Glucose (CGM)"
+    activity: "Physical activity"
+    methods: "Methods"
+    other: "Other modalities"
+  status:
+    published: "Published"
+    preprint: "Preprint"
+  policy:
+    title: "Evidence labels"
+    text: "Published papers and preprints are labeled separately. Bibliographic data come from the Digital Biostatistics publication list."
+
+code:
+  eyebrow: "05 / Code"
+  title: "Open-source software"
+  lede: "Tools to make distributional digital health research accessible, reproducible and extensible."
+  public:
+    eyebrow: "Available now"
+    lede: "The R package that implements the original glucodensity methodology: distributional representations of biosensor data for regression, hypothesis testing, clustering and visualization."
+    facts:
+      language: "Language"
+      status: "Status"
+      status_value: "Released on CRAN"
+      license: "License"
+      maintainer: "Authors"
+    install_title: "Installation"
+    example_title: "Example"
+    functions_title: "Main functions"
+    function_col: "Function"
+    purpose_col: "What it does"
+    functions:
+      - name: "load_data()"
+        purpose: "Loads biosensor readings and clinical variables from CSV files."
+      - name: "generate_data()"
+        purpose: "Simulates distributional data from a quantile regression model."
+      - name: "regmod_regression()"
+        purpose: "Wasserstein regression with the glucodensity as response."
+      - name: "ridge_regression()"
+        purpose: "Ridge regression with quantile functions."
+      - name: "nadayara_regression()"
+        purpose: "Kernel regression of a scalar outcome on glucodensities with the 2-Wasserstein distance."
+      - name: "hypothesis_testing()"
+        purpose: "ANOVA-type and energy-distance tests between two samples of distributions."
+      - name: "clustering()"
+        purpose: "Energy clustering with the Wasserstein distance."
+    cite: "To cite the package, cite Matabuena et al., Statistical Methods in Medical Research (2021)."
+  protected:
+    eyebrow: "Under development · Password protected"
+    lede: "The next generation of tools for distributional and functional digital health data. Access is restricted until the public release."
+    label: "Password"
+    button: "Unlock"
+    error: "Incorrect password."
+    note: "The content is encrypted in this page and is only decrypted in your browser."
+
+contact:
+  eyebrow: "06 / Contact"
+  title: "Get in touch"
+  lede: "Questions about the methods, collaborations or access to the software are welcome."
+  email:
+    label: "Email"
+    text: "Marcos Matabuena, principal investigator."
+  group:
+    label: "Research group"
+    text: "Biostatistics, AI and digital health. Research, team, news and more."
+  join:
+    label: "Join us"
+    title: "PhD opportunities"
+    text: "Current openings in digital biostatistics at MBZUAI."
+  address:
+    label: "Address"
+    text: "Masdar City, Abu Dhabi, United Arab Emirates."
+  collaborate:
+    title: "Collaborate with us"
+    paragraphs:
+      - "If you have clinical or biomedical questions where distributional representations of digital health data could make a difference, we would be happy to hear from you."
+      - "We especially welcome cohorts with continuous glucose monitoring, wearables or smartphone data, and teams interested in validating digital biomarkers."

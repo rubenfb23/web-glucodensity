@@ -1,0 +1,29 @@
+<a class="skip-link" href="#main-content">{{ t.nav.skip }}</a>
+<header class="site-header">
+  <div class="masthead">
+    <a class="lockup" href="{{ lang_root }}" aria-label="MBZUAI · Glucodensity">
+      {%- if lang_def.dir == "rtl" %}
+      <img src="{{ '/assets/img/logo-mbzuai-ar-navy.svg' | relative_url }}" width="236" height="80" alt="{{ t.common.mbzuai }}">
+      {%- else %}
+      <img src="{{ '/assets/img/logo-mbzuai-navy.svg' | relative_url }}" width="238" height="80" alt="{{ t.common.mbzuai }}">
+      {%- endif %}
+      <span class="lockup-divider" aria-hidden="true"></span>
+      <span class="lockup-name">Glucodensity</span>
+    </a>
+    <a class="masthead-group" href="https://digitalbiostatistics.github.io/">
+      <span>Digital Biostatistics</span>
+      <span class="masthead-group-caption">{{ t.header.caption }}</span>
+    </a>
+  </div>
+  <div class="nav-bar">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+      <span>{{ t.nav.menu }}</span><span aria-hidden="true">☰</span>
+    </button>
+    <nav class="nav-links" id="site-navigation" aria-label="{{ t.nav.label }}">
+      {%- for nav_page in site.data.pages offset: 1 %}
+      <a href="{{ lang_root }}{{ nav_page.path }}"{% if page.page_id == nav_page.id %} aria-current="page"{% endif %}>{{ t.nav[nav_page.id] }}</a>
+      {%- endfor %}
+    </nav>
+    {% include language-menu.html %}
+  </div>
+</header>

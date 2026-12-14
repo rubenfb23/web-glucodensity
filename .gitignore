@@ -1,1 +1,8 @@
 .claude/
+private/
+_site/
+.jekyll-cache/
+.jekyll-metadata
+Gemfile.lock
+vendor/
+node_modules/

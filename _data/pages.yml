@@ -1,0 +1,15 @@
+# Every page exists in every language. "path" is relative to the language root.
+- id: home
+  path: ""
+- id: framework
+  path: framework/
+- id: mathematics
+  path: mathematics/
+- id: applications
+  path: applications/
+- id: publications
+  path: publications/
+- id: code
+  path: code/
+- id: contact
+  path: contact/

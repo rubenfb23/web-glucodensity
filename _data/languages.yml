@@ -1,0 +1,25 @@
+# Order = order in the language menu. "en" lives at the root, the others under /<code>/.
+- code: en
+  label: EN
+  name: English
+  dir: ltr
+- code: ar
+  label: AR
+  name: العربية
+  dir: rtl
+- code: es
+  label: ES
+  name: Español
+  dir: ltr
+- code: gl
+  label: GL
+  name: Galego
+  dir: ltr
+- code: pl
+  label: PL
+  name: Polski
+  dir: ltr
+- code: ru
+  label: RU
+  name: Русский
+  dir: ltr

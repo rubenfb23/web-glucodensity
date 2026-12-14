@@ -1,0 +1,394 @@
+# Galego. Mesmas claves ca en.yml. Os títulos dos artigos en "papers" e "featured" non se traducen: serven para buscalos en _data/publications.yml.
+
+meta:
+  description: "Glucodensity: un marco distribucional para as medicións de saúde dixital e a medicina de precisión."
+
+common:
+  mbzuai: "Universidade de Intelixencia Artificial Mohamed bin Zayed"
+  synthetic: "Ilustración sintética, non son datos de pacientes."
+
+nav:
+  label: "Navegación principal"
+  skip: "Saltar ao contido"
+  menu: "Menú"
+  language: "Escoller idioma"
+  home: "Inicio"
+  framework: "Marco"
+  mathematics: "Matemáticas"
+  applications: "Aplicacións clínicas"
+  publications: "Publicacións"
+  code: "Código"
+  contact: "Contacto"
+
+header:
+  caption: "Grupo de investigación de Marcos Matabuena"
+
+footer:
+  tagline: "Un proxecto de Digital Biostatistics en MBZUAI."
+  note: "As ilustracións desta web son sintéticas agás que se indique o contrario."
+
+figures:
+  time: "Tempo"
+  time_of_day: "Hora do día"
+  measurement_value: "Valor medido"
+  follow_up: "Tempo de seguimento"
+  joint_space: "Espazo conxunto de variables"
+  repeated_windows: "Xanelas repetidas"
+  spatial_features: "Variables espaciais"
+  cgm_24h: "MCG · 24 h"
+  glucodensity: "Glucodensidade"
+  glucose_24h: "Glicosa en 24 h (mg/dL)"
+  distribution: "Distribución"
+  glucose_axis: "Glicosa (mg/dL)"
+  density_axis: "Densidade"
+  vault_wrong: "Contrasinal incorrecto."
+
+home:
+  title: "Construíndo o futuro dos biomarcadores dixitais"
+  eyebrow: "Ciencia clínica · Innovación estatística · Software libre"
+  intro: "Un marco distribucional para as medicións de saúde dixital e a medicina de precisión."
+  description: "Glucodensity usa as distribucións de probabilidade, a súa estrutura conxunta e a súa evolución no tempo como linguaxe común para crear biomarcadores dixitais interpretables en distintas modalidades."
+  cta_primary: "Explorar o marco"
+  cta_secondary: "Ver os casos clínicos"
+  hero_figure_label: "Ilustración sintética: unha curva de glicosa continua de 24 horas resúmese na súa distribución de probabilidade."
+  hero_caption: "Dos datos continuos ás distribucións."
+  strip: "Non un único número por paciente, senón a forma completa da súa fisioloxía."
+  opportunity:
+    eyebrow: "A oportunidade clínica"
+    title: "Datos que poderían anticipar a enfermidade"
+    paragraphs:
+      - "As tecnoloxías de saúde dixital xeran datos de alta dimensión e alta frecuencia que captan a fisioloxía e o comportamento humanos cun detalle sen precedentes."
+      - "Estas medicións poderían axudar a predicir a aparición dunha enfermidade anos antes do diagnóstico clínico, cuantificar a saúde e a enfermidade como un continuo e seguir a resposta individual ao tratamento para optimizar as decisións terapéuticas."
+  pipeline:
+    - title: "Medicións dixitais"
+      text: "Sinais continuos de monitores de glicosa, wearables, smartphones ou imaxes."
+    - title: "Perfís distribucionais"
+      text: "Cada persoa represéntase mediante a distribución das súas medicións."
+    - title: "Modelos de risco clínico"
+      text: "As distribucións entran en modelos de regresión, clasificación e supervivencia."
+  challenge:
+    eyebrow: "O reto"
+    title: "Como representamos os datos importa"
+    lede: "Os resumos convencionais poden ocultar a variabilidade, os eventos extremos, as dependencias e a dinámica fisiolóxica."
+    figure_label: "Dous perfís sintéticos de glicosa coa mesma media pero distribucións moi distintas."
+    person_a: "Persoa A"
+    person_b: "Persoa B"
+    demo_title: "Mesma media, distinta fisioloxía"
+    mean: "Glicosa media (mg/dL)"
+    below: "Tempo < 70 mg/dL"
+    above: "Tempo > 250 mg/dL"
+    text: "Unha media oculta o que a distribución amosa dunha ollada: a dispersión, as colas e o tempo pasado en niveis clinicamente relevantes."
+  explore:
+    eyebrow: "Explorar"
+    title: "Unha idea, catro portas de entrada"
+    cards:
+      - path: framework/
+        title: "O marco"
+        text: "Glucodensidades univariantes, multivariantes e lonxitudinais, e a súa relación coa IA moderna."
+      - path: mathematics/
+        title: "As matemáticas"
+        text: "Definicións, estimación, xeometría de Wasserstein e regresión distribucional."
+      - path: applications/
+        title: "Aplicacións clínicas"
+        text: "Diabetes, actividade física, deterioración cognitiva, ELA e imaxe."
+      - path: code/
+        title: "Código"
+        text: "Ferramentas libres en R para estimar e modelizar glucodensidades."
+  evidence:
+    eyebrow: "Evidencia"
+    title: "A dinámica da glicosa achega información preditiva"
+    lede: "Na cohorte AEGIS, engadir as glucodensidades da glicosa, a súa velocidade e a súa aceleración á idade, á HbA1c e á glicosa en xaxún mellorou a predición da glicemia a longo prazo fronte ás métricas de MCG convencionais."
+    stats:
+      - value: "+23%"
+        label: "R² axustado para a HbA1c a 5 anos"
+      - value: "+41%"
+        label: "R² axustado para a glicosa en xaxún a 5 anos"
+      - value: "581"
+        label: "participantes con MCG no estudo AEGIS"
+    source: "Fontes: Matabuena et al., Scientific Reports (2025); Matabuena et al., Statistical Methods in Medical Research (2021). Melloras respecto ao modelo con métricas de MCG convencionais."
+    cta: "Ler a ciencia"
+  cta_band:
+    - path: framework/
+      label: "Explorar o marco"
+    - path: applications/
+      label: "Ver os casos clínicos"
+    - path: publications/
+      label: "Ler a ciencia"
+    - path: code/
+      label: "Acceder ao software"
+
+framework:
+  eyebrow: "01 / Marco"
+  title: "Unha linguaxe común para a saúde dixital"
+  lede: "Das medicións individuais ás distribucións de probabilidade, as sinaturas dinámicas e os modelos estatísticos clinicamente interpretables."
+  levels:
+    - title: "Glucodensidade univariante"
+      text: "Unha distribución de probabilidade describe todo o rango dunha medición: o seu centro, a súa dispersión, as súas colas e a súa multimodalidade. Na monitorización continua de glicosa (MCG), representa a fracción do tempo monitorizado que se pasa en cada nivel de glicosa."
+    - title: "Glucodensidade multivariante"
+      text: "As distribucións conxuntas da glicosa, a súa velocidade e a súa aceleración captan dependencias e sinaturas metabólicas dinámicas. O mesmo principio esténdese a canles fisiolóxicas sincronizadas, como a frecuencia cardíaca e a actividade."
+    - title: "Glucodensidade lonxitudinal e multinivel"
+      text: "Unha secuencia de distribucións ao longo de días, visitas ou estadios da enfermidade capta os cambios fisiolóxicos. Os modelos multinivel separan a heteroxeneidade entre persoas da variabilidade dentro de cada persoa e cuantifican os efectos do tratamento."
+  broad:
+    title: "Por que unha representación de aplicación ampla?"
+    paragraphs:
+      - "Para calquera variable medible con sentido, unha distribución pode resumir os seus valores observados no tempo, no espazo, en fragmentos de imaxe ou en medicións repetidas. Os mesmos obxectos matemáticos serven para regresión, clasificación, clustering e análise de supervivencia en distintas modalidades."
+      - "A elección de variables, os pesos de mostraxe, a normalización e a calidade da medición seguen a depender de cada dominio."
+  boundary:
+    title: "Límite científico"
+    text: "Unha distribución non é unha codificación sen perda do sinal orixinal. Pódese perder a orde temporal e a disposición espacial; as variables conxuntas, as xanelas temporais, as coordenadas espaciais e os modelos estruturados permiten conservar parte desa información."
+  math_link: "Ver as definicións formais"
+  ai:
+    eyebrow: "Biomarcadores distribucionais e IA"
+    title: "Complementario aos modelos fundacionais, non un substituto"
+    lede: "Os modelos fundacionais aprenden representacións mediante un adestramento previo a grande escala. Glucodensity parte dunha representación estatística definida explicitamente para cada persoa. Ambos abordan o mesmo problema: extraer información útil de medicións de saúde complexas."
+    columns: ["Dimensión", "Modelos fundacionais de IA"]
+    rows:
+      - dimension: "Representación"
+        glucodensity: "Distribucións de probabilidade de medicións ou variables definidas."
+        foundation: "Embeddings aprendidos ou secuencias de tokens."
+      - dimension: "Datos e aprendizaxe"
+        glucodensity: "Pode usar cohortes pequenas para a representación; a estimación posterior segue a precisar datos suficientes."
+        foundation: "Adoitan depender dun adestramento previo a grande escala; a adaptación require evidencia específica de cada tarefa."
+      - dimension: "Interpretabilidade"
+        glucodensity: "Os cuantís, as colas e as dependencias pódense inspeccionar directamente cando as variables teñen sentido."
+        foundation: "As representacións latentes poden requirir unha interpretación adicional."
+      - dimension: "Información conservada"
+        glucodensity: "A orde ou a localización poden perderse se non se codifican explicitamente."
+        foundation: "Poden conservar máis estrutura de contexto, segundo a arquitectura e as entradas."
+      - dimension: "Inferencia clínica"
+        glucodensity: "Permite obxectivos estatísticos explícitos, incerteza e comparacións clínicas."
+        foundation: "A incerteza e a validez clínica requiren unha avaliación específica de cada tarefa."
+    hybrid_title: "Unha estratexia de investigación híbrida"
+    hybrid:
+      - title: "Extraer"
+        text: "Usar un modelo preadestrado para extraer variables locais ou temporais de imaxes, sinais de wearables ou outras modalidades."
+      - title: "Distribuír"
+        text: "Construír distribucións desas variables para cada persoa, opcionalmente xunto a variables definidas clinicamente."
+      - title: "Modelizar"
+        text: "Aplicar regresión distribucional, modelos de supervivencia ou redes neuronais."
+      - title: "Comparar"
+        text: "Avaliar fronte a biomarcadores convencionais, embeddings agregados e modelos que teñen en conta a secuencia."
+    demonstrate_title: "Que hai que demostrar"
+    demonstrate_text: "Particións idénticas a nivel de paciente, validación externa cando sexa posible, discriminación, calibración, incerteza, utilidade clínica, custo computacional e robustez a cambios de dispositivo ou de poboación. Non se presupón ningunha vantaxe de rendemento."
+
+mathematics:
+  eyebrow: "02 / Matemáticas"
+  title: "A idea detrás da glucodensidade"
+  lede: "Como unha serie temporal se converte nunha distribución de probabilidade e como as distribucións se comparan, se promedian e se usan en modelos estatísticos."
+  toc: "Nesta páxina"
+  draft:
+    title: "Borrador para revisión científica"
+    text: "Esta páxina resume a formulación dos artigos publicados. A notación e o contido están pendentes de revisión polo equipo de investigación."
+  blocks:
+    - title: "Dunha serie temporal a unha distribución"
+      paragraphs:
+        - 'Para a persoa \(i\), un monitor rexistra valores de glicosa \(G_{ij} = Y_i(t_{ij})\) nos instantes \(t_{ij}\) dunha xanela de observación \([0, T_i]\), onde \(Y_i(t)\) é o proceso continuo de glicosa subxacente.'
+        - 'A glucodensidade é a densidade \(f_i\) da proporción do tempo que se pasa por debaixo de cada nivel de glicosa \(x\). Non depende do número de lecturas, do intervalo de mostraxe nin da duración da monitorización.'
+    - title: "O tempo en rango é un caso particular"
+      paragraphs:
+        - 'O tempo en rango mide a fracción do tempo entre dous limiares fixos. É exactamente a área da glucodensidade entre eses limiares, así que a glucodensidade conserva á vez a información de todos os rangos posibles.'
+        - 'Move os limiares para ver como se le o tempo en rango na distribución.'
+    - title: "Estimación"
+      paragraphs:
+        - 'Nin \(F_i\) nin \(f_i\) se observan directamente. Na práctica, \(f_i\) estímase de forma non paramétrica, por exemplo cun estimador núcleo, e a función cuantil \(Q_i = F_i^{-1}\) estímase a partir da distribución empírica das lecturas.'
+      where: 'Aquí \(K\) é un núcleo e \(h\) un ancho de banda, escollido cunha regra práctica ou por validación cruzada.'
+    - title: "Glucodensidade multivariante"
+      paragraphs:
+        - 'Primeiro suavízanse as traxectorias de glicosa cunha expansión en B-splines penalizada. As súas derivadas primeira e segunda dan a velocidade e a aceleración do cambio de glicosa, e a distribución conxunta das tres capta sinaturas metabólicas dinámicas.'
+      where: 'A densidade conxunta estímase cun núcleo multivariante \(K_{\mathbf{H}}\) cuxa matriz de ancho de banda \(\mathbf{H}\) é simétrica e definida positiva.'
+    - title: "Unha xeometría para as distribucións"
+      paragraphs:
+        - 'As densidades son obxectos con restricións: non son negativas e integran un, polo que os métodos habituais de datos funcionais poden levar a erro. As glucodensidades compáranse coa distancia de Wasserstein de orde 2, que actúa sobre as funcións cuantil e ten unha interpretación natural en transporte óptimo.'
+        - 'As medias e varianzas xeneralízanse a medias e varianzas de Fréchet. Coa métrica de Wasserstein, a función cuantil da distribución media é o promedio das funcións cuantil individuais.'
+    - title: "Regresión distribucional"
+      paragraphs:
+        - 'Cunha distribución como preditor, unha resposta escalar \(R_i\) (por exemplo, a HbA1c futura) modelízase cun modelo funcional aditivo sobre as funcións cuantil \(Q_{ik}\) da glicosa, a súa velocidade e a súa aceleración, xunto ás covariables \(\mathbf{X}_i\). As superficies descoñecidas \(\mathcal{F}_k\) estímanse con splines de produto tensorial penalizados.'
+        - 'Cunha distribución como resposta, a regresión de Fréchet (Wasserstein) modeliza como cambia toda a glucodensidade coas covariables. A regresión núcleo coa distancia de Wasserstein ofrece unha alternativa non paramétrica.'
+    - title: "Contrastes e clustering"
+      paragraphs:
+        - 'Dous grupos de glucodensidades poden compararse con contrastes tipo ANOVA de localización e escala no espazo de Wasserstein, ou coa distancia de enerxía para detectar calquera diferenza entre distribucións. O clustering de enerxía coa distancia de Wasserstein agrupa persoas con perfís de glicosa parecidos.'
+    - title: "Modelos lonxitudinais e multinivel"
+      paragraphs:
+        - 'Cando a mesma persoa se monitoriza en varias visitas, a función cuantil na visita \(j\) pode descompoñerse nunha media poboacional, efectos de covariables, unha desviación propia da persoa \(U_i\) e unha desviación propia da visita \(W_{ij}\). Así sepárase a heteroxeneidade entre persoas da variabilidade dentro de cada persoa e pódense estimar efectos do tratamento sobre toda a distribución.'
+      where: 'Notación ilustrativa do modelo funcional distribucional multinivel; a formulación exacta está no artigo de 2026 en The Annals of Applied Statistics.'
+  widget:
+    label: "Glucodensidade sintética coa área entre dous limiares de glicosa sombreada."
+    lower: "Limiar inferior"
+    upper: "Limiar superior"
+    result: "do tempo entre os dous limiares"
+    note: "Glucodensidade sintética a modo de ilustración."
+  boundary:
+    title: "Límite científico"
+    text: "Unha distribución marxinal esquece a orde en que apareceron os valores. A velocidade, a aceleración, as xanelas temporais e a estrutura multinivel recuperan parte da información temporal, pero ningún resumo distribucional codifica o sinal sen perda."
+  references: "Baseado en Matabuena et al., Statistical Methods in Medical Research (2021); Matabuena et al., Scientific Reports (2025); Matabuena e Crainiceanu, The Annals of Applied Statistics (2026)."
+
+applications:
+  eyebrow: "03 / Aplicacións clínicas"
+  title: "Cinco casos clínicos"
+  lede: "Un mesmo principio de representación, adaptado a datos clínicos moi distintos: do metabolismo á neurodexeneración e á imaxe."
+  labels:
+    question: "Pregunta"
+    approach: "Enfoque"
+    papers: "Publicacións relacionadas"
+  cases:
+    - modality: "MCG"
+      title: "Diabetes e saúde metabólica"
+      status: "Publicado"
+      question: "Poden os perfís distribucionais de MCG mellorar a predición do risco de diabetes e o fenotipado metabólico máis alá da HbA1c, da glicosa en xaxún e das métricas de MCG convencionais?"
+      approach: "Distribucións univariantes e conxuntas da dinámica da glicosa; modelos lonxitudinais para ensaios clínicos."
+      papers:
+        - "Glucodensity functional profiles outperform traditional continuous glucose monitoring metrics"
+        - "Multilevel functional distributional models with applications to continuous glucose monitoring in diabetes clinical trials"
+        - "Insulin glargine 300 U/ml versus insulin degludec 100 U/ml improves nocturnal glycaemic control and variability in type 1 diabetes under routine clinical practice: A glucodensities-based post hoc analysis of the OneCare study"
+    - modality: "Acelerometría"
+      title: "Actividade física e envellecemento saudable"
+      status: "Publicado"
+      question: "Asócianse as sinaturas distribucionais de actividade coa saúde funcional e a mortalidade máis alá do número diario de pasos?"
+      approach: "Distribucións de intensidade, inactividade e xanelas de actividade diaria, con modelos de días repetidos, comparadas con métricas escalares de actividade e modelos de traxectoria."
+      papers:
+        - "Exploring the association between daily distributional patterns of physical activity and cardiovascular mortality risk among older adults in NHANES 2003-2006"
+        - "Predicting distributions of physical activity profiles in the National Health and Nutrition Examination Survey database using a partially linear Fréchet single index model"
+    - modality: "Wearables"
+      title: "Función e deterioración cognitiva"
+      status: "Publicado"
+      question: "Poden a actividade diaria, o sono e a regularidade do comportamento, representados como distribucións, axudar a caracterizar a función cognitiva e a súa deterioración?"
+      approach: "Distribucións conxuntas e lonxitudinais de variables obtidas de wearables, vinculadas a avaliacións cognitivas e validadas fronte a resultados clínicos."
+      papers:
+        - "Multivariate scalar on multidimensional distribution regression with application to modeling the association between physical activity and cognitive functions"
+    - modality: "Sensores do smartphone"
+      title: "Esclerose lateral amiotrófica (ELA)"
+      status: "Publicado"
+      question: "Pode a actividade rexistrada polo smartphone axudar a caracterizar a progresión da enfermidade e predicir a supervivencia?"
+      approach: "Resumos repetidos de variables de mobilidade vinculados a avaliacións funcionais e a resultados de tempo ata o evento, tendo en conta a censura, os datos faltantes e as cohortes pequenas."
+      papers:
+        - "Exploratory analysis of smartphone-based step counts as a digital biomarker for survival in ALS patients"
+    - modality: "Imaxe"
+      title: "Biomarcadores distribucionais de imaxe"
+      status: "Exploratorio"
+      question: "Poden as distribucións de variables extraídas de imaxes caracterizar a heteroxeneidade dun tecido ou a saúde metabólica sistémica?"
+      approach: "Intensidade rexional, textura ou embeddings de imaxe preadestrados, por exemplo de retinografías, resumidos como distribucións por persoa e comparados con referencias espaciais e de modelos fundacionais."
+      papers:
+        - "Distributional Data Analysis Uncovers Hundreds of Novel and Heritable Phenomic Features from Temporal Cotton and Maize Drone Imagery"
+  universal:
+    title: "Unha representación, preguntas clínicas distintas"
+    text: "O universal é a linguaxe matemática, non a idea de que un biomarcador sirva para todas as enfermidades. Cada modalidade precisa o seu propio obxectivo clínico, o seu protocolo de procesamento de datos e a súa validación."
+    modalities:
+      - name: "MCG"
+        text: "As distribucións describen a exposición á glicosa."
+      - name: "Acelerometría"
+        text: "As distribucións describen o movemento."
+      - name: "Smartphone"
+        text: "As distribucións describen patróns de comportamento."
+      - name: "Imaxe"
+        text: "As distribucións describen a heteroxeneidade rexional das variables."
+  translation:
+    title: "Translación clínica"
+    text: "Priorizamos preguntas de investigación interpretables, referencias clínicas axeitadas, validación a nivel de persoa, intervalos de incerteza e etiquetas de evidencia transparentes, distinguindo asociación, predición e beneficio clínico demostrado. A implantación clínica require validación independente, calibración e evidencia prospectiva."
+
+publications:
+  eyebrow: "04 / Publicacións"
+  title: "Evidencia científica"
+  lede: "Os artigos clave do marco, seguidos da lista completa de traballos relacionados."
+  featured_title: "Artigos destacados"
+  read_paper: "Ler o artigo"
+  featured:
+    - title: "Glucodensities: A new representation of glucose profiles using distributional data analysis"
+      contribution: "Fundamentos"
+      image: /assets/img/paperglucodensitiesanewrepresentation.png
+      summary: "Presenta a glucodensidade, unha xeneralización natural do tempo en rango, e amosa que capta os biomarcadores clínicos mellor ca os resumos de MCG convencionais no estudo AEGIS."
+    - title: "Glucodensity functional profiles outperform traditional continuous glucose monitoring metrics"
+      contribution: "Multivariante e dinámico"
+      image: /assets/img/paperglucodensity.png
+      summary: "Engade a velocidade e a aceleración da glicosa á glucodensidade e mellora en máis dun 20 % o R² axustado ao predicir a HbA1c e a glicosa en xaxún a cinco e oito anos."
+    - title: "Glucodensity-Based Models Outperform Time in Range and Glycemia Risk Index in Prediction Models"
+      contribution: "Comparación independente"
+      figure: densities
+      summary: "Engadir o tempo en rango ou o Glycemia Risk Index aos modelos convencionais apenas cambia o seu rendemento, mentres que os modelos baseados en glucodensidade seguen a predicir mellor a glicemia futura."
+    - title: "Multilevel functional distributional models with applications to continuous glucose monitoring in diabetes clinical trials"
+      contribution: "Lonxitudinal"
+      image: /assets/img/papermultilevelbueno.png
+      summary: "Modeliza glucodensidades repetidas en ensaios clínicos, separando a variabilidade entre e dentro de cada persoa para avaliar efectos do tratamento sobre toda a distribución da glicosa."
+  archive_title: "Todas as publicacións relacionadas"
+  archive_lede: "Métodos distribucionais para a saúde dixital de Digital Biostatistics e colaboradores, do máis recente ao máis antigo."
+  filter_label: "Filtrar por tema"
+  search_label: "Buscar publicacións"
+  search_placeholder: "Buscar por título, autor ou revista"
+  count_suffix: "publicacións"
+  empty: "Ningunha publicación coincide coa busca."
+  topics:
+    all: "Todas"
+    cgm: "Glicosa (MCG)"
+    activity: "Actividade física"
+    methods: "Métodos"
+    other: "Outras modalidades"
+  status:
+    published: "Publicado"
+    preprint: "Preprint"
+  policy:
+    title: "Etiquetas de evidencia"
+    text: "Os artigos publicados e os preprints márcanse por separado. Os datos bibliográficos proceden da lista de publicacións de Digital Biostatistics."
+
+code:
+  eyebrow: "05 / Código"
+  title: "Software libre"
+  lede: "Ferramentas para que a investigación distribucional en saúde dixital sexa accesible, reproducible e ampliable."
+  public:
+    eyebrow: "Dispoñible xa"
+    lede: "O paquete de R que implementa a metodoloxía orixinal de glucodensidade: representacións distribucionais de datos de biosensores para regresión, contrastes de hipóteses, clustering e visualización."
+    facts:
+      language: "Linguaxe"
+      status: "Estado"
+      status_value: "Publicado en CRAN"
+      license: "Licenza"
+      maintainer: "Autores"
+    install_title: "Instalación"
+    example_title: "Exemplo"
+    functions_title: "Funcións principais"
+    function_col: "Función"
+    purpose_col: "Que fai"
+    functions:
+      - name: "load_data()"
+        purpose: "Carga lecturas de biosensores e variables clínicas desde ficheiros CSV."
+      - name: "generate_data()"
+        purpose: "Simula datos distribucionais a partir dun modelo de regresión cuantílica."
+      - name: "regmod_regression()"
+        purpose: "Regresión de Wasserstein coa glucodensidade como resposta."
+      - name: "ridge_regression()"
+        purpose: "Regresión ridge con funcións cuantil."
+      - name: "nadayara_regression()"
+        purpose: "Regresión núcleo dunha resposta escalar sobre glucodensidades coa distancia de Wasserstein de orde 2."
+      - name: "hypothesis_testing()"
+        purpose: "Contrastes tipo ANOVA e de distancia de enerxía entre dúas mostras de distribucións."
+      - name: "clustering()"
+        purpose: "Clustering de enerxía coa distancia de Wasserstein."
+    cite: "Para citar o paquete, cita Matabuena et al., Statistical Methods in Medical Research (2021)."
+  protected:
+    eyebrow: "En desenvolvemento · Protexido con contrasinal"
+    lede: "A próxima xeración de ferramentas para datos distribucionais e funcionais de saúde dixital. O acceso está restrinxido ata a súa publicación."
+    label: "Contrasinal"
+    button: "Desbloquear"
+    error: "Contrasinal incorrecto."
+    note: "O contido está cifrado nesta páxina e só se descifra no teu navegador."
+
+contact:
+  eyebrow: "06 / Contacto"
+  title: "Ponte en contacto"
+  lede: "As preguntas sobre os métodos, as colaboracións ou o acceso ao software son benvidas."
+  email:
+    label: "Correo"
+    text: "Marcos Matabuena, investigador principal."
+  group:
+    label: "Grupo de investigación"
+    text: "Bioestatística, IA e saúde dixital. Investigación, equipo, novas e máis."
+  join:
+    label: "Únete"
+    title: "Prazas de doutoramento"
+    text: "Convocatorias abertas en bioestatística dixital en MBZUAI."
+  address:
+    label: "Enderezo"
+    text: "Masdar City, Abu Dhabi, Emiratos Árabes Unidos."
+  collaborate:
+    title: "Colabora connosco"
+    paragraphs:
+      - "Se tes preguntas clínicas ou biomédicas nas que as representacións distribucionais de datos de saúde dixital poderían marcar a diferenza, gustaríanos saber de ti."
+      - "Interésannos especialmente as cohortes con monitorización continua de glicosa, wearables ou datos de smartphone, e os equipos que queiran validar biomarcadores dixitais."

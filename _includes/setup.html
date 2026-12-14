@@ -1,0 +1,15 @@
+{%- comment -%}
+  Shared variables for every layout:
+  t         -> translations for the current language (_data/i18n/<lang>.yml)
+  lang_root -> URL of the language home, e.g. /web-glucodensity/es/
+  page_def  -> entry of _data/pages.yml for the current page
+{%- endcomment -%}
+{%- assign current_lang = page.lang | default: site.default_lang -%}
+{%- assign t = site.data.i18n[current_lang] -%}
+{%- assign lang_def = site.data.languages | where: "code", current_lang | first -%}
+{%- if current_lang == site.default_lang -%}
+  {%- assign lang_root = "/" | relative_url -%}
+{%- else -%}
+  {%- assign lang_root = "/" | append: current_lang | append: "/" | relative_url -%}
+{%- endif -%}
+{%- assign page_def = site.data.pages | where: "id", page.page_id | first -%}

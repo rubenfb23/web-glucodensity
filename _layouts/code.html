@@ -1,0 +1,88 @@
+---
+layout: default
+---
+{%- include setup.html -%}
+{%- assign c = t.code -%}
+{% include page-head.html eyebrow=c.eyebrow title=c.title lede=c.lede %}
+
+<section aria-labelledby="public-title">
+  <div class="section-head reveal">
+    <span class="eyebrow">{{ c.public.eyebrow }}</span>
+    <h2 id="public-title">biosensors.usc</h2>
+    <p class="lede">{{ c.public.lede }}</p>
+  </div>
+  <div class="package reveal">
+    <dl class="package-facts">
+      <div><dt>{{ c.public.facts.language }}</dt><dd>R</dd></div>
+      <div><dt>{{ c.public.facts.status }}</dt><dd><span class="status published">{{ c.public.facts.status_value }}</span></dd></div>
+      <div><dt>{{ c.public.facts.license }}</dt><dd>GPL-2</dd></div>
+      <div><dt>{{ c.public.facts.maintainer }}</dt><dd>Juan C. Vidal, Marcos Matabuena</dd></div>
+    </dl>
+    <div class="package-links">
+      <a class="action" href="https://CRAN.R-project.org/package=biosensors.usc">CRAN <span class="arrow" aria-hidden="true">↗</span></a>
+      <a class="text-link dark" href="https://github.com/glucodensities/biosensors.usc">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <div class="two-col reveal spaced">
+    <div>
+      <h3>{{ c.public.install_title }}</h3>
+      <pre class="code-block" dir="ltr"><code>install.packages("biosensors.usc")
+
+# Development version
+# install.packages("devtools")
+devtools::install_github("glucodensities/biosensors.usc@main")</code></pre>
+    </div>
+    <div>
+      <h3>{{ c.public.example_title }}</h3>
+      <pre class="code-block" dir="ltr"><code>library(biosensors.usc)
+
+# Example CGM data shipped with the package
+cgm_file  &lt;- system.file("extdata", "data_1.csv", package = "biosensors.usc")
+vars_file &lt;- system.file("extdata", "variables_1.csv", package = "biosensors.usc")
+cohort &lt;- load_data(cgm_file, vars_file)
+
+# Wasserstein regression: glucodensity as response
+model &lt;- regmod_regression(cohort, "BMI")
+regmod_prediction(model, as.matrix(25))
+
+# Energy clustering of glucodensities
+groups &lt;- clustering(cohort, clusters = 3)</code></pre>
+    </div>
+  </div>
+
+  <h3 class="reveal spaced">{{ c.public.functions_title }}</h3>
+  <table class="compare functions reveal">
+    <thead><tr><th scope="col">{{ c.public.function_col }}</th><th scope="col">{{ c.public.purpose_col }}</th></tr></thead>
+    <tbody>
+      {%- for function in c.public.functions %}
+      <tr><th scope="row"><code>{{ function.name }}</code></th><td data-label="{{ c.public.purpose_col }}">{{ function.purpose }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  <p class="note reveal spaced-xs">{{ c.public.cite }}</p>
+</section>
+
+<section class="alt" aria-labelledby="protected-title">
+  <div class="section-head reveal">
+    <span class="eyebrow">{{ c.protected.eyebrow }}</span>
+    <h2 id="protected-title">digitalfda</h2>
+    <p class="lede">{{ c.protected.lede }}</p>
+  </div>
+  <div class="vault reveal" data-vault data-lang="{{ current_lang }}" data-error="{{ c.protected.error }}">
+    <form class="vault-form" data-vault-form>
+      <span class="vault-icon" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="18" width="24" height="17"/><path d="M13 18v-5a7 7 0 0 1 14 0v5"/><path d="M20 25v4"/></svg>
+      </span>
+      <label for="vault-password">{{ c.protected.label }}</label>
+      <div class="vault-row">
+        <input id="vault-password" type="password" autocomplete="current-password" required data-vault-input>
+        <button type="submit">{{ c.protected.button }}</button>
+      </div>
+      <p class="vault-error" role="alert" data-vault-error hidden></p>
+      <p class="note">{{ c.protected.note }}</p>
+    </form>
+    <div class="vault-content" data-vault-content hidden></div>
+    <script type="application/json" data-vault-payload>{{ site.data.protected | jsonify }}</script>
+  </div>
+</section>

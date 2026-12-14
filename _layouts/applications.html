@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{%- include setup.html -%}
+{%- assign a = t.applications -%}
+{% include page-head.html eyebrow=a.eyebrow title=a.title lede=a.lede %}
+
+<section aria-label="{{ a.title }}">
+  {%- assign case_figures = "densities,activity,multitrace,risk,heatmap" | split: "," -%}
+  {%- assign case_status = "published,published,published,published,exploratory" | split: "," -%}
+  <div class="case-grid reveal-stagger">
+    {%- for case in a.cases %}
+    <article class="case-card figure-host{% if forloop.last %} wide{% endif %}" id="case-{{ forloop.index }}">
+      <figure class="mini-figure"><svg data-figure="{{ case_figures[forloop.index0] }}"></svg></figure>
+      <div>
+        <span class="eyebrow">0{{ forloop.index }} / {{ case.modality }}</span>
+        <h3>{{ case.title }}</h3>
+        <span class="status {{ case_status[forloop.index0] }}">{{ case.status }}</span>
+        <dl>
+          <dt>{{ a.labels.question }}</dt><dd>{{ case.question }}</dd>
+          <dt>{{ a.labels.approach }}</dt><dd>{{ case.approach }}</dd>
+          {%- if case.papers %}
+          <dt>{{ a.labels.papers }}</dt>
+          <dd><ul class="case-papers">
+            {%- for paper_title in case.papers %}
+            {%- assign paper = site.data.publications | where: "title", paper_title | first %}
+            {%- if paper %}
+            <li><a href="{{ paper.link }}" target="_blank" rel="noopener noreferrer">{{ paper.title }}</a> <span>· {{ paper.venue }}, {{ paper.date | date: "%Y" }}</span></li>
+            {%- endif %}
+            {%- endfor %}
+          </ul></dd>
+          {%- endif %}
+        </dl>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+
+  <h3 class="reveal spaced">{{ a.universal.title }}</h3>
+  <p class="reveal prose spaced-xs">{{ a.universal.text }}</p>
+  <div class="modality-row reveal-stagger">
+    {%- for modality in a.universal.modalities %}
+    <div><b>{{ modality.name }}</b>{{ modality.text }}</div>
+    {%- endfor %}
+  </div>
+
+  <aside class="callout reveal">
+    <h4>{{ a.translation.title }}</h4>
+    <p>{{ a.translation.text }}</p>
+  </aside>
+</section>

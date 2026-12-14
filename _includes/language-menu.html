@@ -1,0 +1,15 @@
+<div class="language-menu">
+  <button class="language-menu-button" type="button" aria-expanded="false" aria-controls="language-menu-list" aria-label="{{ t.nav.language }}">
+    <span aria-hidden="true">{{ lang_def.label }}</span><span aria-hidden="true">⌄</span>
+  </button>
+  <ul class="language-menu-list" id="language-menu-list" hidden>
+    {%- for language in site.data.languages %}
+    {%- if language.code == site.default_lang -%}
+      {%- assign language_root = "/" | relative_url -%}
+    {%- else -%}
+      {%- assign language_root = "/" | append: language.code | append: "/" | relative_url -%}
+    {%- endif %}
+    <li><a href="{{ language_root }}{{ page_def.path }}" lang="{{ language.code }}" hreflang="{{ language.code }}"{% if language.code == current_lang %} aria-current="true"{% endif %}>{{ language.name }}</a></li>
+    {%- endfor %}
+  </ul>
+</div>

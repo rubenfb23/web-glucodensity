@@ -1,0 +1,67 @@
+---
+layout: default
+---
+{%- include setup.html -%}
+{%- assign p = t.publications -%}
+{% include page-head.html eyebrow=p.eyebrow title=p.title lede=p.lede %}
+
+<section aria-labelledby="featured-title">
+  <h2 class="reveal section-title" id="featured-title">{{ p.featured_title }}</h2>
+  {%- for featured in p.featured %}
+  {%- assign paper = site.data.publications | where: "title", featured.title | first %}
+  <article class="paper reveal figure-host">
+    {%- if featured.image %}
+    <a class="paper-image" href="{{ paper.link }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+      <img src="{{ featured.image | relative_url }}" alt="" loading="lazy" decoding="async">
+    </a>
+    {%- else %}
+    <div class="paper-image paper-figure"><figure class="mini-figure"><svg data-figure="{{ featured.figure }}"></svg></figure></div>
+    {%- endif %}
+    <div>
+      <span class="paper-venue">{{ featured.contribution }} · {{ paper.venue }} · {{ paper.date | date: "%Y" }}</span>
+      <h3><a href="{{ paper.link }}" target="_blank" rel="noopener noreferrer">{{ paper.title }}</a></h3>
+      <p class="paper-authors">{{ paper.authors }}</p>
+      <p>{{ featured.summary }}</p>
+      <div class="paper-links"><a href="{{ paper.link }}" target="_blank" rel="noopener noreferrer">{{ p.read_paper }} ↗</a></div>
+    </div>
+  </article>
+  {%- endfor %}
+</section>
+
+<section class="alt" aria-labelledby="archive-title">
+  <div class="section-head reveal">
+    <h2 id="archive-title">{{ p.archive_title }}</h2>
+    <p class="lede">{{ p.archive_lede }}</p>
+  </div>
+  <div class="pub-tools reveal" data-pub-tools>
+    <div class="filter-chips" role="group" aria-label="{{ p.filter_label }}">
+      <button type="button" class="chip" aria-pressed="true" data-topic="all">{{ p.topics.all }}</button>
+      <button type="button" class="chip" aria-pressed="false" data-topic="cgm">{{ p.topics.cgm }}</button>
+      <button type="button" class="chip" aria-pressed="false" data-topic="activity">{{ p.topics.activity }}</button>
+      <button type="button" class="chip" aria-pressed="false" data-topic="methods">{{ p.topics.methods }}</button>
+      <button type="button" class="chip" aria-pressed="false" data-topic="other">{{ p.topics.other }}</button>
+    </div>
+    <label class="search-field"><span class="visually-hidden">{{ p.search_label }}</span>
+      <input type="search" placeholder="{{ p.search_placeholder }}" data-pub-search></label>
+  </div>
+  <p class="pub-count note" aria-live="polite"><span data-pub-count>{{ site.data.publications.size }}</span> {{ p.count_suffix }}</p>
+  <ol class="pub-list" data-pub-list>
+    {%- assign current_year = "" %}
+    {%- for paper in site.data.publications %}
+    {%- assign paper_year = paper.date | date: "%Y" %}
+    <li class="pub-item" data-topic="{{ paper.topic }}" data-year="{{ paper_year }}">
+      <span class="pub-year">{{ paper_year }}</span>
+      <div>
+        <a class="pub-title" href="{{ paper.link }}" target="_blank" rel="noopener noreferrer" lang="en">{{ paper.title }}</a>
+        <span class="pub-authors" lang="en">{{ paper.authors }}</span>
+        <span class="pub-meta"><span class="status {{ paper.status }}">{{ p.status[paper.status] }}</span> {{ paper.venue }} · {{ p.topics[paper.topic] }}</span>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+  <p class="pub-empty note" data-pub-empty hidden>{{ p.empty }}</p>
+  <aside class="callout reveal">
+    <h4>{{ p.policy.title }}</h4>
+    <p>{{ p.policy.text }}</p>
+  </aside>
+</section>

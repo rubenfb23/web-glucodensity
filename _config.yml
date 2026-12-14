@@ -1,0 +1,17 @@
+# Glucodensity website. Built by GitHub Pages with Jekyll 3.10 (no plugins needed).
+title: Glucodensity
+description: A distributional framework for digital health measurements and precision medicine.
+# When the site moves to digitalbiostatistics/glucodensity.github.io, set baseurl to "" and url to its domain.
+url: "https://rubenfb23.github.io"
+baseurl: "/web-glucodensity"
+default_lang: en
+markdown: kramdown
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - scripts
+  - private
+  - node_modules
+  - .claude
+  - vendor

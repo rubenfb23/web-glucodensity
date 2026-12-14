@@ -1,0 +1,97 @@
+---
+layout: default
+---
+{%- include setup.html -%}
+{%- assign m = t.mathematics -%}
+{% include page-head.html eyebrow=m.eyebrow title=m.title lede=m.lede %}
+
+{%- comment -%}
+  Equations are language independent and live here; the surrounding text lives in _data/i18n/<lang>.yml.
+  KaTeX renders \( … \) and \[ … \] on load. Keep the raw tags: Liquid would otherwise read double braces in LaTeX.
+{%- endcomment -%}
+<section class="math-page" aria-label="{{ m.title }}">
+  <aside class="callout draft-note reveal">
+    <h4>{{ m.draft.title }}</h4>
+    <p>{{ m.draft.text }}</p>
+  </aside>
+
+  <nav class="math-toc reveal" aria-label="{{ m.toc }}">
+    <span class="eyebrow">{{ m.toc }}</span>
+    <ol>
+      {%- for block in m.blocks %}
+      <li><a href="#math-{{ forloop.index }}">{{ block.title }}</a></li>
+      {%- endfor %}
+    </ol>
+  </nav>
+
+  {%- for block in m.blocks %}
+  <article class="math-block reveal" id="math-{{ forloop.index }}">
+    <div class="math-side">
+      <span class="step">0{{ forloop.index }}</span>
+      <h2>{{ block.title }}</h2>
+    </div>
+    <div class="math-body">
+      {%- for paragraph in block.paragraphs %}
+      <p>{{ paragraph }}</p>
+      {%- endfor %}
+      {%- case forloop.index -%}
+      {%- when 1 %}
+      {% raw %}
+      <div class="equation">\[ F_i(x) = \frac{1}{T_i}\int_{0}^{T_i} \mathbf{1}\{Y_i(t) \le x\}\,dt, \qquad f_i(x) = F_i'(x) \]</div>
+      {% endraw %}
+      {%- when 2 %}
+      {% raw %}
+      <div class="equation">\[ \mathrm{TIR}_i = F_i(180) - F_i(70) = \int_{70}^{180} f_i(x)\,dx \]</div>
+      {% endraw %}
+      <div class="tir-widget figure-host" data-tir-widget>
+        <svg id="tir-figure" role="img" aria-label="{{ m.widget.label }}"></svg>
+        <div class="tir-controls">
+          <label><span>{{ m.widget.lower }}: <output data-tir-lower-value>70</output> mg/dL</span>
+            <input type="range" min="40" max="300" step="5" value="70" data-tir-lower></label>
+          <label><span>{{ m.widget.upper }}: <output data-tir-upper-value>180</output> mg/dL</span>
+            <input type="range" min="40" max="300" step="5" value="180" data-tir-upper></label>
+          <p class="tir-result"><b data-tir-result>–</b> {{ m.widget.result }}</p>
+          <p class="note">{{ m.widget.note }}</p>
+        </div>
+      </div>
+      {%- when 3 %}
+      {% raw %}
+      <div class="equation">\[ \hat f_i(x) = \frac{1}{n_i h}\sum_{j=1}^{n_i} K\!\left(\frac{x - G_{ij}}{h}\right), \qquad \hat Q_i(p) = \inf\{x \in \mathbb{R} : \hat F_i(x) \ge p\} \]</div>
+      {% endraw %}
+      {%- when 4 %}
+      {% raw %}
+      <div class="equation">\[ \mathbf{Y}_i(t) = \big(Y_i(t),\, Y_i'(t),\, Y_i''(t)\big), \qquad F_i(\mathbf{p}) = \frac{1}{T_i}\int_{0}^{T_i} \mathbf{1}\{\mathbf{Y}_i(t) \le \mathbf{p}\}\,dt \]</div>
+      <div class="equation">\[ \hat f_{\mathbf{H}}(\mathbf{p}) = \frac{1}{n_i}\sum_{j=1}^{n_i} K_{\mathbf{H}}(\mathbf{p} - \mathbf{p}_{ij}), \qquad K_{\mathbf{H}}(\mathbf{p}) = |\mathbf{H}|^{-1/2}\, K\big(\mathbf{H}^{-1/2}\mathbf{p}\big) \]</div>
+      {% endraw %}
+      {%- when 5 %}
+      {% raw %}
+      <div class="equation">\[ d_{W_2}(f, g) = \left( \int_{0}^{1} \big(F^{-1}(u) - G^{-1}(u)\big)^2\, du \right)^{1/2} \]</div>
+      <div class="equation">\[ \mu_{\oplus} = \operatorname*{arg\,min}_{g}\; \mathbb{E}\big[d_{W_2}^2(f, g)\big], \qquad Q_{\mu_{\oplus}}(u) = \mathbb{E}\big[Q(u)\big] \]</div>
+      {% endraw %}
+      {%- when 6 %}
+      {% raw %}
+      <div class="equation">\[ R_i = \alpha_0 + \mathbf{X}_i^{\top}\boldsymbol{\alpha} + \sum_{k=1}^{3} \int_{0}^{1} \mathcal{F}_k\big(Q_{ik}(p),\, p\big)\, dp + \varepsilon_i \]</div>
+      <div class="equation">\[ m_{\oplus}(x) = \operatorname*{arg\,min}_{g}\; \mathbb{E}\big[\, s(X, x)\, d_{W_2}^2(f, g) \,\big], \qquad s(X, x) = 1 + (X - \mu)^{\top} \Sigma^{-1} (x - \mu) \]</div>
+      {% endraw %}
+      {%- when 7 %}
+      {% raw %}
+      <div class="equation">\[ \mathcal{E}(P, Q) = 2\,\mathbb{E}\, d(f, g) - \mathbb{E}\, d(f, f') - \mathbb{E}\, d(g, g'), \qquad f, f' \sim P,\; g, g' \sim Q \]</div>
+      {% endraw %}
+      {%- when 8 %}
+      {% raw %}
+      <div class="equation">\[ Q_{ij}(p) = \mu(p) + \mathbf{X}_{ij}^{\top}\boldsymbol{\beta}(p) + U_i(p) + W_{ij}(p) + \varepsilon_{ij}(p) \]</div>
+      {% endraw %}
+      {%- endcase %}
+      {%- if block.where %}
+      <p class="where">{{ block.where }}</p>
+      {%- endif %}
+    </div>
+  </article>
+  {%- endfor %}
+
+  <aside class="callout reveal">
+    <h4>{{ m.boundary.title }}</h4>
+    <p>{{ m.boundary.text }}</p>
+  </aside>
+  <p class="note reveal spaced-sm">{{ m.references }}</p>
+</section>

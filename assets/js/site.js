@@ -4,6 +4,9 @@
 
   const svgNamespace = "http://www.w3.org/2000/svg";
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Translated figure labels, injected by the layout from _data/i18n/<lang>.yml */
+  const translatedStrings = window.GD_STRINGS || {};
+  function label(key, fallback) { return translatedStrings[key] || fallback; }
   document.documentElement.classList.remove("no-js");
 
   /* ---------- Small helpers ---------- */
@@ -111,15 +114,15 @@
 
   const figureRenderers = {
     trace: function (svg) {
-      drawAxes(svg, "Time");
+      drawAxes(svg, label("time", "Time"));
       const glucoseValues = simulateGlucoseTrace(7, 140, 115, 45, 6);
       addDrawnLine(svg, scaleToPlot(glucoseValues, 70, 230), "ink-navy");
     },
 
     densities: function (svg) {
-      drawAxes(svg, "Measurement value");
+      drawAxes(svg, label("measurement_value", "Measurement value"));
       const grid = linearRange(0, 1, 120);
-      const curveSpecs = [[0.32, 0.1, "ink-navy", ""], [0.5, 0.15, "ink-slate", "d2"], [0.66, 0.08, "ink-sand", "d3"]];
+      const curveSpecs = [[0.32, 0.1, "ink-navy", ""], [0.5, 0.15, "ink-slate", "d2"], [0.66, 0.08, "ink-accent", "d3"]];
       for (const [mean, spread, inkClass, delayClass] of curveSpecs) {
         const heights = grid.map(function (point) { return gaussianDensity(point, mean, spread) * spread; });
         addDrawnLine(svg, scaleToPlot(heights, 0, 0.42), inkClass, delayClass);
@@ -127,14 +130,14 @@
     },
 
     risk: function (svg) {
-      drawAxes(svg, "Follow-up time");
+      drawAxes(svg, label("follow_up", "Follow-up time"));
       const grid = linearRange(0, 1, 80);
       addDrawnLine(svg, scaleToPlot(grid.map(function (time) { return Math.exp(-0.75 * time); }), 0.2, 1), "ink-slate");
       addDrawnLine(svg, scaleToPlot(grid.map(function (time) { return Math.exp(-1.6 * time); }), 0.2, 1), "ink-navy", "d2");
     },
 
     contours: function (svg) {
-      drawAxes(svg, "Joint feature space");
+      drawAxes(svg, label("joint_space", "Joint feature space"));
       const group = addElement(svg, "g", { transform: "translate(160 82) rotate(-28)" });
       [62, 48, 35, 23, 12].forEach(function (radiusX, index) {
         addElement(group, "ellipse", {
@@ -145,9 +148,9 @@
     },
 
     ridges: function (svg) {
-      drawAxes(svg, "Repeated windows");
+      drawAxes(svg, label("repeated_windows", "Repeated windows"));
       const grid = linearRange(0, 1, 120);
-      const ridgeSpecs = [["ink-navy", 0.42, 0], ["ink-slate", 0.46, 1], ["ink-sand", 0.5, 2], ["ink-navy", 0.54, 3]];
+      const ridgeSpecs = [["ink-navy", 0.42, 0], ["ink-slate", 0.46, 1], ["ink-accent", 0.5, 2], ["ink-navy", 0.54, 3]];
       ridgeSpecs.forEach(function ([inkClass, mean, ridgeIndex]) {
         const baselineY = 132 - ridgeIndex * 16;
         const points = grid.map(function (point) {
@@ -159,7 +162,7 @@
     },
 
     activity: function (svg) {
-      drawAxes(svg, "Time of day");
+      drawAxes(svg, label("time_of_day", "Time of day"));
       const nextRandom = createSeededRandom(11);
       const grid = linearRange(0, 1, 160);
       const intensities = grid.map(function (time, index) {
@@ -170,9 +173,9 @@
     },
 
     multitrace: function (svg) {
-      drawAxes(svg, "Time");
+      drawAxes(svg, label("time", "Time"));
       const grid = linearRange(0, 1, 120);
-      [["ink-sand", 0.78, 1.0, ""], ["ink-slate", 0.55, 2.1, "d2"], ["ink-navy", 0.32, 3.3, "d3"]].forEach(function ([inkClass, level, phase, delayClass]) {
+      [["ink-accent", 0.78, 1.0, ""], ["ink-slate", 0.55, 2.1, "d2"], ["ink-navy", 0.32, 3.3, "d3"]].forEach(function ([inkClass, level, phase, delayClass]) {
         const values = grid.map(function (time) {
           return level + 0.07 * Math.sin(time * 22 + phase) + 0.04 * Math.sin(time * 9 + phase * 2);
         });
@@ -181,7 +184,7 @@
     },
 
     heatmap: function (svg) {
-      addElement(svg, "text", { x: plotLeft, y: 170, class: "fig-label" }, "Spatial features");
+      addElement(svg, "text", { x: plotLeft, y: 170, class: "fig-label" }, label("spatial_features", "Spatial features"));
       const columnCount = 12;
       const rowCount = 6;
       const cellWidth = (plotRight - plotLeft) / columnCount;
@@ -236,8 +239,8 @@
     [70, 180].forEach(function (threshold) {
       addElement(svg, "text", { x: traceLeft - 6, y: glucoseToY(threshold) + 3, "text-anchor": "end", class: "axis-label" }, String(threshold));
     });
-    addElement(svg, "text", { x: traceLeft, y: valueBottom + 22, class: "axis-label" }, "CGM · 24 h");
-    addElement(svg, "text", { x: densityLeft, y: valueBottom + 22, class: "axis-label" }, "Glucodensity");
+    addElement(svg, "text", { x: traceLeft, y: valueBottom + 22, class: "axis-label" }, label("cgm_24h", "CGM · 24 h"));
+    addElement(svg, "text", { x: densityLeft, y: valueBottom + 22, class: "axis-label" }, label("glucodensity", "Glucodensity"));
 
     const tracePoints = glucoseValues.map(function (glucose, index) {
       return [traceLeft + 4 + (traceRight - traceLeft - 8) * index / (glucoseValues.length - 1), glucoseToY(glucose)];
@@ -322,8 +325,8 @@
       addElement(svg, "text", { x: traceLeft - 6, y: glucoseToY(threshold) + 3, "text-anchor": "end", class: "fig-label" }, String(threshold));
     });
     addElement(svg, "line", { x1: traceLeft, x2: densityLeft + densityMaxWidth, y1: glucoseToY(targetMean), y2: glucoseToY(targetMean), stroke: "#154677", "stroke-dasharray": "4 4", opacity: ".45" });
-    addElement(svg, "text", { x: traceLeft, y: valueBottom + 22, class: "fig-label" }, "Glucose over 24 h (mg/dL)");
-    addElement(svg, "text", { x: densityLeft, y: valueBottom + 22, class: "fig-label" }, "Distribution");
+    addElement(svg, "text", { x: traceLeft, y: valueBottom + 22, class: "fig-label" }, label("glucose_24h", "Glucose over 24 h (mg/dL)"));
+    addElement(svg, "text", { x: densityLeft, y: valueBottom + 22, class: "fig-label" }, label("distribution", "Distribution"));
 
     const evaluationGlucose = linearRange(glucoseMinimum, glucoseMaximum, 110);
     const patientSpecs = [[stablePatient, "ink-slate", ""], [variablePatient, "ink-navy", "d2"]];
@@ -374,26 +377,217 @@
     revealTargets.forEach(function (target) { target.classList.add("is-visible"); });
   }
 
-  /* ---------- Navigation: mobile toggle + active section ---------- */
+
+  /* ---------- Time-in-range explorer (mathematics page) ---------- */
+
+  function renderTimeInRangeWidget(widget) {
+    const svg = widget.querySelector("svg");
+    const lowerInput = widget.querySelector("[data-tir-lower]");
+    const upperInput = widget.querySelector("[data-tir-upper]");
+    const viewWidth = 420;
+    const viewHeight = 220;
+    const plotLeftEdge = 30;
+    const plotRightEdge = 410;
+    const plotBaseline = 186;
+    const plotTopEdge = 12;
+    const glucoseMinimum = 40;
+    const glucoseMaximum = 300;
+    svg.setAttribute("viewBox", "0 0 " + viewWidth + " " + viewHeight);
+
+    /* A synthetic glucodensity: a main mode near 110 mg/dL and a post-meal shoulder near 190 mg/dL. */
+    const glucoseGrid = linearRange(glucoseMinimum, glucoseMaximum, 261);
+    const densityValues = glucoseGrid.map(function (glucose) {
+      return 0.72 * gaussianDensity(glucose, 112, 18) + 0.22 * gaussianDensity(glucose, 188, 28) + 0.06 * gaussianDensity(glucose, 62, 8);
+    });
+    const gridStep = glucoseGrid[1] - glucoseGrid[0];
+    const totalMass = densityValues.reduce(function (sum, value) { return sum + value * gridStep; }, 0);
+    const maximumDensity = Math.max.apply(null, densityValues);
+    const glucoseToX = function (glucose) { return plotLeftEdge + (plotRightEdge - plotLeftEdge) * (glucose - glucoseMinimum) / (glucoseMaximum - glucoseMinimum); };
+    const densityToY = function (density) { return plotBaseline - (plotBaseline - plotTopEdge) * density / maximumDensity; };
+    const curvePoints = glucoseGrid.map(function (glucose, index) { return [glucoseToX(glucose), densityToY(densityValues[index])]; });
+
+    const shadedArea = addElement(svg, "path", { class: "tir-area" });
+    addElement(svg, "path", { d: "M" + plotLeftEdge + " " + plotTopEdge + "V" + plotBaseline + "H" + plotRightEdge, class: "fig-axis" });
+    addElement(svg, "path", { d: pointsToPath(curvePoints), class: "tir-line" });
+    const lowerLine = addElement(svg, "line", { class: "tir-threshold", y1: plotTopEdge, y2: plotBaseline });
+    const upperLine = addElement(svg, "line", { class: "tir-threshold", y1: plotTopEdge, y2: plotBaseline });
+    [50, 100, 150, 200, 250, 300].forEach(function (tick) {
+      addElement(svg, "text", { x: glucoseToX(tick), y: plotBaseline + 16, "text-anchor": "middle", class: "fig-label" }, String(tick));
+    });
+    addElement(svg, "text", { x: plotRightEdge, y: plotBaseline + 32, "text-anchor": "end", class: "fig-label" }, label("glucose_axis", "Glucose (mg/dL)"));
+    addElement(svg, "text", { x: plotLeftEdge + 6, y: plotTopEdge + 8, class: "fig-label" }, label("density_axis", "Density"));
+
+    function update(changedInput) {
+      let lowerThreshold = Number(lowerInput.value);
+      let upperThreshold = Number(upperInput.value);
+      if (lowerThreshold > upperThreshold) {
+        if (changedInput === lowerInput) { upperThreshold = lowerThreshold; upperInput.value = upperThreshold; }
+        else { lowerThreshold = upperThreshold; lowerInput.value = lowerThreshold; }
+      }
+      const pointsInRange = [];
+      let massInRange = 0;
+      glucoseGrid.forEach(function (glucose, index) {
+        if (glucose >= lowerThreshold && glucose <= upperThreshold) {
+          pointsInRange.push(curvePoints[index]);
+          massInRange += densityValues[index] * gridStep;
+        }
+      });
+      shadedArea.setAttribute("d", pointsInRange.length
+        ? "M" + glucoseToX(lowerThreshold) + " " + plotBaseline + pointsToPath(pointsInRange).replace("M", "L") + "L" + glucoseToX(upperThreshold) + " " + plotBaseline + "Z"
+        : "");
+      lowerLine.setAttribute("x1", glucoseToX(lowerThreshold)); lowerLine.setAttribute("x2", glucoseToX(lowerThreshold));
+      upperLine.setAttribute("x1", glucoseToX(upperThreshold)); upperLine.setAttribute("x2", glucoseToX(upperThreshold));
+      widget.querySelector("[data-tir-lower-value]").textContent = lowerThreshold;
+      widget.querySelector("[data-tir-upper-value]").textContent = upperThreshold;
+      widget.querySelector("[data-tir-result]").textContent = Math.round(100 * massInRange / totalMass) + "%";
+    }
+    lowerInput.addEventListener("input", function () { update(lowerInput); });
+    upperInput.addEventListener("input", function () { update(upperInput); });
+    update(null);
+  }
+
+  document.querySelectorAll("[data-tir-widget]").forEach(renderTimeInRangeWidget);
+
+  /* KaTeX is only loaded on the mathematics page. */
+  if (window.renderMathInElement) {
+    window.renderMathInElement(document.body, {
+      delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }],
+      throwOnError: false
+    });
+  }
+
+  /* ---------- Publications: topic filter and search ---------- */
+
+  const publicationList = document.querySelector("[data-pub-list]");
+  if (publicationList) {
+    const publicationItems = Array.from(publicationList.querySelectorAll(".pub-item"));
+    const topicButtons = Array.from(document.querySelectorAll("[data-pub-tools] [data-topic]"));
+    const searchInput = document.querySelector("[data-pub-search]");
+    const countOutput = document.querySelector("[data-pub-count]");
+    const emptyMessage = document.querySelector("[data-pub-empty]");
+    let selectedTopic = "all";
+
+    function normalize(text) {
+      return text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    }
+    const searchableTextByItem = new Map(publicationItems.map(function (item) { return [item, normalize(item.textContent)]; }));
+
+    function applyFilters() {
+      const query = normalize(searchInput.value.trim());
+      let visibleCount = 0;
+      publicationItems.forEach(function (item) {
+        const matchesTopic = selectedTopic === "all" || item.dataset.topic === selectedTopic;
+        const matchesQuery = !query || searchableTextByItem.get(item).includes(query);
+        item.hidden = !(matchesTopic && matchesQuery);
+        if (!item.hidden) visibleCount++;
+      });
+      countOutput.textContent = visibleCount;
+      emptyMessage.hidden = visibleCount > 0;
+    }
+    topicButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        selectedTopic = button.dataset.topic;
+        topicButtons.forEach(function (other) { other.setAttribute("aria-pressed", String(other === button)); });
+        applyFilters();
+      });
+    });
+    searchInput.addEventListener("input", applyFilters);
+  }
+
+  /* ---------- Password-protected content (code page) ---------- */
+  /* Same parameters as scripts/protect.mjs: PBKDF2-SHA256 -> AES-256-GCM. */
+
+  function base64ToBytes(text) {
+    return Uint8Array.from(atob(text), function (character) { return character.charCodeAt(0); });
+  }
+  function bytesToBase64(bytes) {
+    return btoa(String.fromCharCode.apply(null, new Uint8Array(bytes)));
+  }
+
+  const vault = document.querySelector("[data-vault]");
+  if (vault && window.crypto && window.crypto.subtle) {
+    const payload = JSON.parse(vault.querySelector("[data-vault-payload]").textContent || "{}");
+    const encryptedContent = payload.content && (payload.content[vault.dataset.lang] || payload.content.en);
+    const storageKey = "glucodensity:vault:" + payload.salt;
+    const form = vault.querySelector("[data-vault-form]");
+    const passwordInput = vault.querySelector("[data-vault-input]");
+    const submitButton = form.querySelector("button");
+    const errorMessage = vault.querySelector("[data-vault-error]");
+    const contentHost = vault.querySelector("[data-vault-content]");
+
+    async function deriveKey(password) {
+      const passwordKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+      return crypto.subtle.deriveKey(
+        { name: "PBKDF2", hash: "SHA-256", salt: base64ToBytes(payload.salt), iterations: payload.iterations },
+        passwordKey, { name: "AES-GCM", length: 256 }, true, ["decrypt"]
+      );
+    }
+    async function revealWith(key) {
+      const plaintext = await crypto.subtle.decrypt({ name: "AES-GCM", iv: base64ToBytes(encryptedContent.iv) }, key, base64ToBytes(encryptedContent.data));
+      contentHost.innerHTML = new TextDecoder().decode(plaintext);
+      contentHost.hidden = false;
+      form.hidden = true;
+    }
+
+    if (!encryptedContent) {
+      form.hidden = true;
+    } else {
+      /* Remember the derived key (not the password) so the section stays open across pages and languages. */
+      const rememberedKey = localStorage.getItem(storageKey);
+      if (rememberedKey) {
+        crypto.subtle.importKey("raw", base64ToBytes(rememberedKey), "AES-GCM", false, ["decrypt"])
+          .then(revealWith)
+          .catch(function () { localStorage.removeItem(storageKey); });
+      }
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        submitButton.disabled = true;
+        errorMessage.hidden = true;
+        try {
+          const key = await deriveKey(passwordInput.value);
+          await revealWith(key);
+          try { localStorage.setItem(storageKey, bytesToBase64(await crypto.subtle.exportKey("raw", key))); } catch (storageError) { /* private mode */ }
+        } catch (decryptError) {
+          errorMessage.textContent = vault.dataset.error || label("vault_wrong", "Incorrect password.");
+          errorMessage.hidden = false;
+          vault.classList.remove("is-shaking");
+          void vault.offsetWidth;
+          vault.classList.add("is-shaking");
+          passwordInput.select();
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+    }
+  }
+
+  /* ---------- Navigation: mobile menu and language menu ---------- */
 
   const menuToggle = document.querySelector(".menu-toggle");
   if (menuToggle) {
     menuToggle.addEventListener("click", function () {
-      menuToggle.setAttribute("aria-expanded", String(menuToggle.getAttribute("aria-expanded") !== "true"));
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.closest(".nav-bar").classList.toggle("is-open", !isOpen);
     });
   }
 
-  const navigationLinks = Array.from(document.querySelectorAll(".nav-links a"));
-  const sectionsInNavigation = navigationLinks.map(function (link) { return document.querySelector(link.getAttribute("href")); }).filter(Boolean);
-  if ("IntersectionObserver" in window) {
-    const activeSectionObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        navigationLinks.forEach(function (link) {
-          link.classList.toggle("is-active", link.getAttribute("href") === "#" + entry.target.id);
-        });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    sectionsInNavigation.forEach(function (section) { activeSectionObserver.observe(section); });
+  const languageButton = document.querySelector(".language-menu-button");
+  const languageList = document.getElementById("language-menu-list");
+  if (languageButton && languageList) {
+    function setLanguageMenu(open) {
+      languageButton.setAttribute("aria-expanded", String(open));
+      languageList.hidden = !open;
+    }
+    languageButton.addEventListener("click", function (event) {
+      event.stopPropagation();
+      setLanguageMenu(languageList.hidden);
+    });
+    document.addEventListener("click", function (event) {
+      if (!languageList.hidden && !languageList.contains(event.target)) setLanguageMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !languageList.hidden) { setLanguageMenu(false); languageButton.focus(); }
+    });
   }
 })();

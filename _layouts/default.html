@@ -1,0 +1,40 @@
+{%- include setup.html -%}
+<!DOCTYPE html>
+<html lang="{{ current_lang }}" dir="{{ lang_def.dir }}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.page_id == "home" %}
+  <title>Glucodensity · {{ t.home.title }}</title>
+  {%- else %}
+  <title>{{ t.nav[page.page_id] }} · Glucodensity</title>
+  {%- endif %}
+  <meta name="description" content="{{ t.meta.description }}">
+  <meta name="theme-color" content="#154677">
+  <link rel="icon" href="{{ '/assets/img/favicon-mbzuai.png' | relative_url }}">
+  {%- for language in site.data.languages %}
+  {%- if language.code == site.default_lang -%}
+    {%- assign alternate_root = "/" -%}
+  {%- else -%}
+    {%- assign alternate_root = "/" | append: language.code | append: "/" -%}
+  {%- endif %}
+  <link rel="alternate" hreflang="{{ language.code }}" href="{{ alternate_root | append: page_def.path | absolute_url }}">
+  {%- endfor %}
+  <link rel="preload" href="{{ '/assets/fonts/aktiv-grotesk-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  {%- if page.page_id == "mathematics" %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  {%- endif %}
+  <script>window.GD_STRINGS = {{ t.figures | jsonify }};</script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</head>
+<body data-page="{{ page.page_id }}">
+  {% include header.html %}
+  <main id="main-content">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>

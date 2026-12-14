@@ -1,0 +1,25 @@
+<footer class="site-footer">
+  <div class="footer-brand">
+    <a href="https://mbzuai.ac.ae/" aria-label="{{ t.common.mbzuai }}">
+      {%- if lang_def.dir == "rtl" %}
+      <img src="{{ '/assets/img/logo-mbzuai-ar-white.svg' | relative_url }}" width="236" height="80" alt="{{ t.common.mbzuai }}" loading="lazy">
+      {%- else %}
+      <img src="{{ '/assets/img/logo-mbzuai-white.svg' | relative_url }}" width="238" height="80" alt="{{ t.common.mbzuai }}" loading="lazy">
+      {%- endif %}
+    </a>
+    <div>
+      <p>Glucodensity</p>
+      <span>{{ t.footer.tagline }}</span>
+    </div>
+  </div>
+  <div class="footer-meta">
+    <div class="footer-links">
+      <a href="https://digitalbiostatistics.github.io/">Digital Biostatistics ↗</a>
+      <a href="{{ lang_root }}publications/">{{ t.nav.publications }}</a>
+      <a href="{{ lang_root }}code/">{{ t.nav.code }}</a>
+      <a href="{{ lang_root }}contact/">{{ t.nav.contact }}</a>
+      <a href="https://scholar.google.com/citations?user=qaEtbuEAAAAJ">Google Scholar ↗</a>
+    </div>
+    <span class="footer-note">{{ t.footer.note }}</span>
+  </div>
+</footer>

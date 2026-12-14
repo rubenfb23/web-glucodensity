@@ -1,0 +1,44 @@
+---
+layout: default
+---
+{%- include setup.html -%}
+{%- assign c = t.contact -%}
+{% include page-head.html eyebrow=c.eyebrow title=c.title lede=c.lede %}
+
+<section aria-label="{{ c.title }}">
+  <div class="contact-grid reveal-stagger">
+    <a class="contact-card" href="mailto:Marcos.Matabuena@mbzuai.ac.ae">
+      <span class="eyebrow">{{ c.email.label }}</span>
+      <strong>Marcos.Matabuena@mbzuai.ac.ae</strong>
+      <p>{{ c.email.text }}</p>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="contact-card" href="https://digitalbiostatistics.github.io/">
+      <span class="eyebrow">{{ c.group.label }}</span>
+      <strong>Digital Biostatistics</strong>
+      <p>{{ c.group.text }}</p>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="contact-card" href="https://digitalbiostatistics.github.io/contact/">
+      <span class="eyebrow">{{ c.join.label }}</span>
+      <strong>{{ c.join.title }}</strong>
+      <p>{{ c.join.text }}</p>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="contact-card" href="https://www.google.com/maps/search/?api=1&amp;query=Mohamed+bin+Zayed+University+of+Artificial+Intelligence+Masdar+City+Abu+Dhabi">
+      <span class="eyebrow">{{ c.address.label }}</span>
+      <strong>{{ t.common.mbzuai }}</strong>
+      <p>{{ c.address.text }}</p>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="two-col reveal spaced">
+    <div><h3>{{ c.collaborate.title }}</h3></div>
+    <div>
+      {%- for paragraph in c.collaborate.paragraphs %}
+      <p>{{ paragraph }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
