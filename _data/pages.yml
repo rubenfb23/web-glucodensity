@@ -4,7 +4,7 @@
 - id: framework
   path: framework/
 - id: mathematics
-  path: mathematics/
+  path: how-it-works/
 - id: applications
   path: applications/
 - id: publications

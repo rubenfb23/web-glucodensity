@@ -85,7 +85,7 @@ home:
       - path: framework/
         title: "Ramy"
         text: "Glukodensje jednowymiarowe, wielowymiarowe i podłużne oraz ich związek z nowoczesną SI."
-      - path: mathematics/
+      - path: how-it-works/
         title: "Jak to działa"
         text: "Definicje, estymacja, geometria Wassersteina i regresja rozkładowa."
       - path: applications/

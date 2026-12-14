@@ -85,7 +85,7 @@ home:
       - path: framework/
         title: "El marco"
         text: "Glucodensidades univariantes, multivariantes y longitudinales, y su relación con la IA moderna."
-      - path: mathematics/
+      - path: how-it-works/
         title: "Cómo funciona"
         text: "Definiciones, estimación, geometría de Wasserstein y regresión distribucional."
       - path: applications/

@@ -86,7 +86,7 @@ home:
       - path: framework/
         title: "The framework"
         text: "Univariate, multivariate and longitudinal glucodensities, and how they relate to modern AI."
-      - path: mathematics/
+      - path: how-it-works/
         title: "How it works"
         text: "Definitions, estimation, Wasserstein geometry and distributional regression."
       - path: applications/
